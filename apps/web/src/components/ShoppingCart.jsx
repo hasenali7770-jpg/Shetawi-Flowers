@@ -5,12 +5,20 @@ import { ShoppingBag, X } from 'lucide-react';
 import { useCart } from '@/hooks/useCart';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useInventory } from '@/hooks/useInventory';
+import StockBadge from '@/components/StockBadge';
 
 const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
   const { toast } = useToast();
   const { t, isRtl } = useLanguage();
   const { cartItems, removeFromCart, updateQuantity, getCartTotal } = useCart();
+  const { variantStock, maxAddable } = useInventory();
   const navigate = useNavigate();
+
+  // A custom bouquet is never limited by a single variant's stock — its
+  // components are checked server-side at checkout.
+  const capFor = (item) => (item.custom ? Infinity : maxAddable(item.variant?.id));
+  const overStock = cartItems.some((item) => item.quantity > capFor(item));
 
   const handleCheckout = useCallback(() => {
     if (cartItems.length === 0) {
@@ -65,10 +73,14 @@ const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
                   <p className="mt-2 text-sm">{t.cart.emptyHint}</p>
                 </div>
               ) : (
-                cartItems.map((item) => (
+                cartItems.map((item) => {
+                  const stock = item.custom ? null : variantStock(item.variant?.id);
+                  const cap = capFor(item);
+                  const exceeds = item.quantity > cap;
+                  return (
                   <div
                     key={item.lineId}
-                    className="flex items-center gap-4 rounded-2xl border border-border bg-card p-3"
+                    className={`flex items-center gap-4 rounded-2xl border bg-card p-3 ${exceeds ? 'border-destructive/50' : 'border-border'}`}
                   >
                     <img
                       src={item.custom?.image || item.product.media?.[0]?.url || item.product.image}
@@ -82,6 +94,14 @@ const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
                       <p className="mt-1 text-sm font-semibold text-primary">
                         {item.custom?.priceFormatted || item.variant.sale_price_formatted || item.variant.price_formatted}
                       </p>
+                      {stock && <StockBadge stock={stock} className="mt-2" />}
+                      {exceeds && (
+                        <p className="mt-1 text-xs text-destructive">
+                          {cap > 0
+                            ? t.inventory.maxAvailable.replace('{n}', cap)
+                            : t.inventory.soldOut}
+                        </p>
+                      )}
                     </div>
                     <div className="flex flex-col items-end gap-2">
                       <div className="flex items-center rounded-full border border-border">
@@ -98,8 +118,9 @@ const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
                         <span className="min-w-6 text-center text-sm">{item.quantity}</span>
                         <button
                           type="button"
-                          className="min-h-[40px] min-w-[40px] text-muted-foreground"
+                          className="min-h-[40px] min-w-[40px] text-muted-foreground disabled:opacity-40"
                           onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
+                          disabled={item.quantity >= cap}
                           aria-label="+"
                         >
                           +
@@ -114,7 +135,8 @@ const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
                       </button>
                     </div>
                   </div>
-                ))
+                  );
+                })
               )}
             </div>
 
@@ -124,10 +146,16 @@ const ShoppingCart = ({ isCartOpen, setIsCartOpen }) => {
                   <span className="text-sm text-muted-foreground">{t.cart.total}</span>
                   <span className="text-xl font-semibold">{getCartTotal()}</span>
                 </div>
+                {overStock && (
+                  <p className="mb-3 rounded-xl border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+                    {t.inventory.notEnoughDesc}
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={handleCheckout}
-                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-medium text-primary-foreground transition-transform active:scale-[0.99]"
+                  disabled={overStock}
+                  className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-medium text-primary-foreground transition-transform active:scale-[0.99] disabled:opacity-50"
                 >
                   {t.cart.checkout}
                 </button>

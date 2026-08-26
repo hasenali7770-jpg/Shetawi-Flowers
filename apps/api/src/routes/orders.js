@@ -7,8 +7,38 @@ import {
   generateInvoiceNumber,
   generateTransactionId,
 } from '../services/paymentService.js';
+import {
+  reserveStock,
+  attachReservationToOrder,
+  commitReservation,
+  releaseReservation,
+  returnReservationToStock,
+  expireStaleReservations,
+} from '../services/inventoryService.js';
 
 const router = Router();
+
+// Moves stock in step with a payment status. Stock is only deducted for good
+// once a payment is verified server-side; a failed or cancelled payment puts
+// the hold back, and a cancelled paid order returns the units to the shelf.
+async function applyStockForPaymentStatus(order, status) {
+  if (!order || !order.stock_reservation_code) return;
+  const code = order.stock_reservation_code;
+  if (status === 'paid') {
+    if (order.stock_committed) return;
+    await commitReservation(code, { orderNumber: order.order_number });
+    await pb.collection('orders').update(order.id, { stock_committed: true });
+    return;
+  }
+  if (['failed', 'cancelled', 'expired', 'refunded'].includes(status)) {
+    if (order.stock_committed) {
+      await returnReservationToStock(code, { orderNumber: order.order_number });
+      await pb.collection('orders').update(order.id, { stock_committed: false });
+      return;
+    }
+    await releaseReservation(code, 'order_released');
+  }
+}
 
 // Public — list active delivery zones for the checkout area picker.
 router.get('/delivery-zones', async (req, res) => {
@@ -94,7 +124,27 @@ router.post('/create', auth, async (req, res) => {
   const orderNumber = generateOrderNumber(countRes.totalItems);
   const invoiceNumber = generateInvoiceNumber(orderNumber);
 
+  // Stock hold taken before the order exists, so a sold-out item is rejected
+  // here rather than after the customer has an order number.
+  await expireStaleReservations().catch(() => {});
+  try {
+    await reserveStock({
+      items,
+      reservationCode: idempotencyKey,
+      ownerId: req.user.id,
+      source: 'order',
+    });
+  } catch (err) {
+    return res.status(err.status || 500).json({
+      error: err.message,
+      shortages: err.shortages || [],
+      outOfStock: err.status === 409,
+    });
+  }
+
   const order = await pb.collection('orders').create({
+    stock_reservation_code: idempotencyKey,
+    stock_committed: false,
     order_number: orderNumber,
     customer_name: customer.name,
     customer_email: customer.email || '',
@@ -134,6 +184,16 @@ router.post('/create', auth, async (req, res) => {
       image_url: item.image || '',
       customization_data: item.custom ? item.custom : null,
     });
+  }
+
+  await attachReservationToOrder(idempotencyKey, order).catch(() => {});
+
+  // Cash on Delivery allocates the goods at order time (there is no gateway to
+  // verify against). Gateway payments keep the hold until the payment is
+  // verified server-side.
+  if (paymentMethod === 'cod') {
+    await commitReservation(idempotencyKey, { orderNumber: order.order_number }).catch(() => {});
+    await pb.collection('orders').update(order.id, { stock_committed: true }).catch(() => {});
   }
 
   // Increment coupon usage.
@@ -226,7 +286,27 @@ router.patch('/:orderId/status', auth, requireAdmin, async (req, res) => {
     order_status: newStatus,
     notes_from_admin: notes || order.notes_from_admin || '',
   });
-  res.json({ order: updated });
+
+  // Cancelling an order puts its items back on the shelf unless the admin
+  // explicitly asks to keep them out of stock (damaged goods, for example).
+  let stock = null;
+  if (newStatus === 'cancelled' && order.order_status !== 'cancelled') {
+    const returnToInventory = req.body.returnToInventory !== false;
+    if (returnToInventory) {
+      stock = order.stock_committed
+        ? await returnReservationToStock(order.stock_reservation_code, {
+            orderNumber: order.order_number,
+            adminId: req.user.id,
+            adminLabel: req.user.name || req.user.email,
+          }).catch(() => null)
+        : await releaseReservation(order.stock_reservation_code, 'order_cancelled').catch(() => null);
+      if (order.stock_committed) {
+        await pb.collection('orders').update(order.id, { stock_committed: false }).catch(() => {});
+      }
+    }
+  }
+
+  res.json({ order: updated, stock });
 });
 
 // Admin — update payment status (server-side, with idempotency).
@@ -255,6 +335,8 @@ router.patch('/:orderId/payment-status', auth, requireAdmin, async (req, res) =>
     await pb.collection('payment_transactions').update(txn.id, txnBody);
   } catch (_) { /* no txn */ }
 
+  await applyStockForPaymentStatus(order, newStatus).catch(() => {});
+
   res.json({ order: updated });
 });
 
@@ -276,6 +358,10 @@ router.post('/:orderId/cancel', auth, async (req, res) => {
     payment_status: 'cancelled',
     notes_from_admin: reason ? `Cancel reason: ${reason}` : (order.notes_from_admin || ''),
   });
+
+  // Whatever the order was holding goes straight back to the shelf.
+  await applyStockForPaymentStatus(order, 'cancelled').catch(() => {});
+
   res.json({ order: updated });
 });
 

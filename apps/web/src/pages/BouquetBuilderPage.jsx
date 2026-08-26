@@ -15,6 +15,7 @@ import {
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useInventory } from '@/hooks/useInventory';
 import { useToast } from '@/hooks/use-toast';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
@@ -30,6 +31,7 @@ function BouquetBuilderPage() {
   const { toast } = useToast();
 
   const [product, setProduct] = useState(null);
+  const { byOption, refresh: refreshInventory } = useInventory();
   const [design, setDesign] = useState(DEFAULT_DESIGN);
   const [saved, setSaved] = useState([]);
   const [busy, setBusy] = useState(false);
@@ -64,6 +66,19 @@ function BouquetBuilderPage() {
     [totalCents, currencyInfo],
   );
 
+  // Stock-aware caps: a customer can never design a bouquet with more flowers
+  // than the shop actually holds.
+  const optionStockOf = (key) => (key ? byOption[key] || null : null);
+  const optionAvailable = (key) => {
+    const entry = optionStockOf(key);
+    if (!entry || !entry.tracked) return Infinity;
+    return Math.max(0, entry.available ?? 0);
+  };
+  const optionSoldOut = (key) => optionAvailable(key) <= 0;
+
+  const flowerAvailable = optionAvailable(design.flowerType);
+  const maxFlowers = Number.isFinite(flowerAvailable) ? Math.min(100, flowerAvailable) : 100;
+
   const flower = findFlower(design.flowerType);
   const color = findColor(design.color);
   const ribbon = findRibbon(design.ribbon);
@@ -73,6 +88,14 @@ function BouquetBuilderPage() {
   const ribbonLabel = t.bouquet.ribbonLabels[design.ribbon];
 
   const set = (patch) => setDesign((d) => ({ ...d, ...patch }));
+
+  // Keep the design honest when stock moves under the customer's feet
+  // (someone else buys the last stems while this page is open).
+  useEffect(() => {
+    if (design.quantity > maxFlowers) {
+      setDesign((d) => ({ ...d, quantity: Math.max(1, maxFlowers) }));
+    }
+  }, [maxFlowers, design.quantity]);
 
   const summaryText = useMemo(() => {
     const parts = [
@@ -106,6 +129,7 @@ function BouquetBuilderPage() {
           design,
         },
       );
+      refreshInventory();
       toast({ title: t.bouquet.added, description: summaryText });
     } catch {
       toast({ title: t.product.fail, variant: 'destructive' });
@@ -193,11 +217,15 @@ function BouquetBuilderPage() {
                     key={f.id}
                     type="button"
                     onClick={() => set({ flowerType: f.id })}
-                    className={`group relative overflow-hidden rounded-2xl border transition-all active:scale-[0.98] ${design.flowerType === f.id ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:border-primary/40'}`}
+                    disabled={optionSoldOut(f.id)}
+                    className={`group relative overflow-hidden rounded-2xl border transition-all active:scale-[0.98] ${optionSoldOut(f.id) ? 'cursor-not-allowed border-border opacity-50' : design.flowerType === f.id ? 'border-primary ring-2 ring-primary/30' : 'border-border hover:border-primary/40'}`}
                   >
                     <img src={f.img} alt={t.bouquet.flowerLabels[f.id]} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-start text-[11px] font-medium leading-tight text-white sm:text-xs">
                       {t.bouquet.flowerLabels[f.id]}
+                      {optionSoldOut(f.id) && (
+                        <span className="mt-0.5 block text-[10px] font-normal opacity-90">{t.inventory.soldOut}</span>
+                      )}
                     </span>
                   </button>
                 ))}
@@ -230,20 +258,26 @@ function BouquetBuilderPage() {
                   <span className="font-display text-2xl text-primary">{design.quantity}</span>
                 </div>
                 <Slider
-                  value={[design.quantity]}
-                  onValueChange={(v) => set({ quantity: v[0] })}
+                  value={[Math.min(design.quantity, maxFlowers)]}
+                  onValueChange={(v) => set({ quantity: Math.min(v[0], maxFlowers) })}
                   min={1}
-                  max={100}
+                  max={Math.max(1, maxFlowers)}
                   step={1}
                   className="py-2"
                 />
+                {Number.isFinite(flowerAvailable) && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {t.inventory.maxAvailable.replace('{n}', maxFlowers)}
+                  </p>
+                )}
                 <div className="mt-4 flex flex-wrap gap-2">
                   {QUANTITY_PRESETS.map((q) => (
                     <button
                       key={q}
                       type="button"
                       onClick={() => set({ quantity: q })}
-                      className={`min-h-[40px] rounded-full border px-4 text-sm transition active:scale-[0.98] ${design.quantity === q ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary/40'}`}
+                      disabled={q > maxFlowers}
+                      className={`min-h-[40px] rounded-full border px-4 text-sm transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${design.quantity === q ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary/40'}`}
                     >
                       {q}
                     </button>
@@ -260,10 +294,13 @@ function BouquetBuilderPage() {
                     key={w.id}
                     type="button"
                     onClick={() => set({ wrapping: w.id })}
-                    className={`rounded-2xl border p-4 text-start transition active:scale-[0.98] ${design.wrapping === w.id ? 'border-primary ring-2 ring-primary/30 bg-primary/5' : 'border-border hover:border-primary/40'}`}
+                    disabled={optionSoldOut(w.id)}
+                    className={`rounded-2xl border p-4 text-start transition active:scale-[0.98] ${optionSoldOut(w.id) ? 'cursor-not-allowed border-border opacity-50' : design.wrapping === w.id ? 'border-primary ring-2 ring-primary/30 bg-primary/5' : 'border-border hover:border-primary/40'}`}
                   >
                     <span className="block text-sm font-medium">{t.bouquet.wrappingLabels[w.id]}</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">{formatCurrency(w.price, currencyInfo)}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {optionSoldOut(w.id) ? t.inventory.soldOut : formatCurrency(w.price, currencyInfo)}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -277,10 +314,15 @@ function BouquetBuilderPage() {
                     key={r.id}
                     type="button"
                     onClick={() => set({ ribbon: r.id, ribbonColor: r.colors[0] || 'gold' })}
-                    className={`rounded-2xl border p-4 text-start transition active:scale-[0.98] ${design.ribbon === r.id ? 'border-primary ring-2 ring-primary/30 bg-primary/5' : 'border-border hover:border-primary/40'}`}
+                    disabled={r.id !== 'none' && optionSoldOut(r.id)}
+                    className={`rounded-2xl border p-4 text-start transition active:scale-[0.98] ${r.id !== 'none' && optionSoldOut(r.id) ? 'cursor-not-allowed border-border opacity-50' : design.ribbon === r.id ? 'border-primary ring-2 ring-primary/30 bg-primary/5' : 'border-border hover:border-primary/40'}`}
                   >
                     <span className="block text-sm font-medium">{t.bouquet.ribbonLabels[r.id]}</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">{r.price ? formatCurrency(r.price, currencyInfo) : '—'}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {r.id !== 'none' && optionSoldOut(r.id)
+                        ? t.inventory.soldOut
+                        : r.price ? formatCurrency(r.price, currencyInfo) : '—'}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -335,12 +377,15 @@ function BouquetBuilderPage() {
                     >
                       <Checkbox
                         checked={checked}
+                        disabled={optionSoldOut(a.id)}
                         onCheckedChange={(v) =>
                           set({ addons: v ? [...design.addons, a.id] : design.addons.filter((x) => x !== a.id) })
                         }
                       />
                       <span className="flex-grow text-sm font-medium">{t.bouquet.addonLabels[a.id]}</span>
-                      <span className="text-xs text-muted-foreground">{formatCurrency(a.price, currencyInfo)}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {optionSoldOut(a.id) ? t.inventory.soldOut : formatCurrency(a.price, currencyInfo)}
+                      </span>
                     </label>
                   );
                 })}

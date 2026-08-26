@@ -17,6 +17,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useInventory } from '@/hooks/useInventory';
+import StockBadge from '@/components/StockBadge';
 
 const placeholderImage =
   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNlN2U5Ii8+Cjwvc3ZnPgo=";
@@ -32,11 +34,27 @@ function ProductDetailPage() {
   const { addToCart } = useCart();
   const { toast } = useToast();
   const { t } = useLanguage();
+  const { variantStock, maxAddable, refresh: refreshInventory } = useInventory();
+
+  // Local stock (PocketBase) wins over the catalogue's own count; a product
+  // with no local record stays unlimited, exactly as before.
+  const localStock = variantStock(selectedVariant?.id);
+  const localCap = maxAddable(selectedVariant?.id);
 
   const handleAddToCart = useCallback(async () => {
     if (product && selectedVariant) {
       try {
-        await addToCart(product, selectedVariant, quantity, selectedVariant.inventory_quantity);
+        if (localCap <= 0) throw new Error(t.inventory.soldOut);
+        if (quantity > localCap) {
+          throw new Error(t.inventory.maxAvailable.replace('{n}', localCap));
+        }
+        await addToCart(
+          product,
+          selectedVariant,
+          quantity,
+          Number.isFinite(localCap) ? localCap : selectedVariant.inventory_quantity,
+        );
+        refreshInventory();
         toast({
           title: t.product.added,
           description: `${quantity} × ${product.title}`,
@@ -45,11 +63,14 @@ function ProductDetailPage() {
         toast({ variant: 'destructive', title: t.product.fail, description: err.message });
       }
     }
-  }, [product, selectedVariant, quantity, addToCart, toast, t]);
+  }, [product, selectedVariant, quantity, addToCart, toast, t, localCap, refreshInventory]);
 
   const handleQuantityChange = useCallback((amount) => {
-    setQuantity((prev) => Math.max(1, prev + amount));
-  }, []);
+    setQuantity((prev) => {
+      const next = Math.max(1, prev + amount);
+      return Number.isFinite(localCap) ? Math.min(next, Math.max(1, localCap)) : next;
+    });
+  }, [localCap]);
 
   const images = product?.images?.length ? product.images : [];
   const hasMultipleImages = images.length > 1;
@@ -137,9 +158,14 @@ function ProductDetailPage() {
   const originalPrice = selectedVariant?.sale_price_in_cents
     ? selectedVariant.price_formatted
     : null;
-  const availableStock = selectedVariant?.inventory_quantity ?? 0;
-  const isStockManaged = selectedVariant?.manage_inventory ?? false;
-  const canAddToCart = !isStockManaged || quantity <= availableStock;
+  const tracksLocally = !!localStock && localStock.track_inventory;
+  const availableStock = tracksLocally
+    ? (localStock.available ?? 0)
+    : (selectedVariant?.inventory_quantity ?? 0);
+  const isStockManaged = tracksLocally || (selectedVariant?.manage_inventory ?? false);
+  const soldOut = tracksLocally && (!localStock.is_active || availableStock <= 0);
+  const canAddToCart = !isStockManaged || (!soldOut && quantity <= availableStock);
+  const perOrderCap = localStock?.max_per_order || 0;
   const currentImage = images[currentImageIndex];
 
   return (
@@ -309,18 +335,28 @@ function ProductDetailPage() {
                 className="flex min-h-[52px] flex-grow items-center justify-center gap-2 rounded-full bg-primary text-base font-medium text-primary-foreground transition-transform active:scale-[0.99] disabled:opacity-50"
               >
                 <ShoppingBag className="h-5 w-5" strokeWidth={1.8} />
-                أضف إلى السلة
+                {soldOut ? t.inventory.soldOut : t.product.addToCart}
               </button>
             </div>
 
-            {isStockManaged && canAddToCart && product.purchasable && (
+            {tracksLocally && (
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <StockBadge stock={localStock} size="lg" />
+                {perOrderCap > 0 && (
+                  <span className="text-xs text-muted-foreground">
+                    {t.inventory.maxPerCustomer.replace('{n}', perOrderCap)}
+                  </span>
+                )}
+              </div>
+            )}
+            {!tracksLocally && isStockManaged && canAddToCart && product.purchasable && (
               <p className="mt-4 flex items-center gap-2 text-sm text-accent">
-                <CheckCircle size={16} /> متوفّر: {availableStock} قطعة
+                <CheckCircle size={16} /> {t.inventory.inStock}: {availableStock}
               </p>
             )}
-            {isStockManaged && !canAddToCart && product.purchasable && (
+            {!tracksLocally && isStockManaged && !canAddToCart && product.purchasable && (
               <p className="mt-4 flex items-center gap-2 text-sm text-destructive">
-                <XCircle size={16} /> الكمية المتوفرة {availableStock} فقط
+                <XCircle size={16} /> {t.inventory.maxAvailable.replace('{n}', availableStock)}
               </p>
             )}
             {!product.purchasable && (

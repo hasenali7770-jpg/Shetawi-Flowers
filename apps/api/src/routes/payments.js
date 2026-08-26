@@ -11,6 +11,14 @@ import {
   generateInvoiceNumber,
   isGatewayConfigured,
 } from '../services/paymentService.js';
+import {
+  reserveStock,
+  attachReservationToOrder,
+  commitReservation,
+  releaseReservation,
+  returnReservationToStock,
+  expireStaleReservations,
+} from '../services/inventoryService.js';
 
 const router = Router();
 
@@ -26,6 +34,28 @@ async function findTxnByIdempotencyKey(key) {
     );
   } catch {
     return null;
+  }
+}
+
+// Applies the stock consequences of a payment status. Stock only leaves the
+// shelf for good once the payment is verified server-side; a failed, cancelled
+// or expired payment puts the hold straight back.
+async function applyStockForPaymentStatus(order, status) {
+  if (!order || !order.stock_reservation_code) return;
+  const code = order.stock_reservation_code;
+  if (status === 'paid') {
+    if (order.stock_committed) return;
+    await commitReservation(code, { orderNumber: order.order_number });
+    await pb.collection('orders').update(order.id, { stock_committed: true });
+    return;
+  }
+  if (['failed', 'cancelled', 'expired'].includes(status)) {
+    if (order.stock_committed) {
+      await returnReservationToStock(code, { orderNumber: order.order_number });
+      await pb.collection('orders').update(order.id, { stock_committed: false });
+      return;
+    }
+    await releaseReservation(code, 'order_released');
   }
 }
 
@@ -129,12 +159,33 @@ router.post('/checkout', auth, async (req, res) => {
     }
   }
 
+  // Stock hold — taken BEFORE the order exists so two shoppers can never both
+  // buy the last bouquet. The hold is keyed by the idempotency key, so a
+  // repeated request reuses it instead of double-reserving.
+  await expireStaleReservations().catch(() => {});
+  try {
+    await reserveStock({
+      items,
+      reservationCode: idempotencyKey,
+      ownerId: req.user.id,
+      source: 'checkout',
+    });
+  } catch (err) {
+    return res.status(err.status || 500).json({
+      error: err.message,
+      shortages: err.shortages || [],
+      outOfStock: err.status === 409,
+    });
+  }
+
   // Unique order number from the current order count.
   const countRes = await pb.collection('orders').getList(1, 1, { sort: '-created' });
   const orderNumber = generateOrderNumber(countRes.totalItems);
   const invoiceNumber = generateInvoiceNumber(orderNumber);
 
   const order = await pb.collection('orders').create({
+    stock_reservation_code: idempotencyKey,
+    stock_committed: false,
     order_number: orderNumber,
     customer_name: customer.name,
     customer_email: customer.email || '',
@@ -159,6 +210,8 @@ router.post('/checkout', auth, async (req, res) => {
     invoice_number: invoiceNumber,
     owner: req.user.id,
   });
+
+  await attachReservationToOrder(idempotencyKey, order).catch(() => {});
 
   // Increment the coupon's use count now that an order using it exists.
   if (totals.coupon) {
@@ -201,6 +254,8 @@ router.post('/checkout', auth, async (req, res) => {
       gateway_response: { error: err.message },
     });
     await pb.collection('orders').update(order.id, { payment_status: 'failed' });
+    // The sale did not happen — put the held stock back immediately.
+    await releaseReservation(idempotencyKey, 'order_released').catch(() => {});
     const failedOrder = await pb.collection('orders').getOne(order.id);
     return res.status(502).json({
       error: err.message,
@@ -220,6 +275,18 @@ router.post('/checkout', auth, async (req, res) => {
     payment_status: orderPaymentStatus,
     transaction_reference: providerResult.reference,
   });
+
+  // Cash on Delivery has no gateway to verify against, so placing the order is
+  // what allocates the goods — the hold is converted right away. Gateway
+  // payments only deduct once the payment is verified server-side.
+  if (paymentMethod === 'cod') {
+    const placed = await pb.collection('orders').getOne(order.id);
+    await commitReservation(idempotencyKey, { orderNumber: placed.order_number }).catch(() => {});
+    await pb.collection('orders').update(order.id, { stock_committed: true }).catch(() => {});
+  } else if (providerResult.status === 'paid') {
+    const placed = await pb.collection('orders').getOne(order.id);
+    await applyStockForPaymentStatus(placed, 'paid').catch(() => {});
+  }
 
   const finalOrder = await pb.collection('orders').getOne(order.id);
   res.json({
@@ -278,6 +345,30 @@ router.post('/retry', auth, async (req, res) => {
     return res.status(422).json({ error: 'Payment method is not available' });
   }
 
+  // Re-take a stock hold for the retry. The original hold was released when
+  // the first attempt failed, so availability is re-checked here — a retry can
+  // legitimately fail if the item sold out in the meantime.
+  await expireStaleReservations().catch(() => {});
+  let reservationCode = order.stock_reservation_code || '';
+  if (!order.stock_committed) {
+    try {
+      await reserveStock({
+        items: Array.isArray(order.items) ? order.items : [],
+        reservationCode: idempotencyKey,
+        ownerId: req.user.id,
+        source: 'retry',
+      });
+      reservationCode = idempotencyKey;
+      await pb.collection('orders').update(order.id, { stock_reservation_code: reservationCode });
+    } catch (err) {
+      return res.status(err.status || 500).json({
+        error: err.message,
+        shortages: err.shortages || [],
+        outOfStock: err.status === 409,
+      });
+    }
+  }
+
   const txnId = generateTransactionId();
   const transaction = await pb.collection('payment_transactions').create({
     transaction_id: txnId,
@@ -305,6 +396,9 @@ router.post('/retry', auth, async (req, res) => {
       gateway_response: { error: err.message },
     });
     await pb.collection('orders').update(order.id, { payment_status: 'failed' });
+    if (reservationCode && !order.stock_committed) {
+      await releaseReservation(reservationCode, 'order_released').catch(() => {});
+    }
     const failedOrder = await pb.collection('orders').getOne(order.id);
     return res.status(502).json({
       error: err.message,
@@ -324,6 +418,11 @@ router.post('/retry', auth, async (req, res) => {
     payment_status: orderPaymentStatus,
     transaction_reference: providerResult.reference,
   });
+
+  if (paymentMethod === 'cod' || providerResult.status === 'paid') {
+    const placed = await pb.collection('orders').getOne(order.id);
+    await applyStockForPaymentStatus(placed, 'paid').catch(() => {});
+  }
 
   const finalOrder = await pb.collection('orders').getOne(order.id);
   res.json({ order: finalOrder, transaction: updatedTxn, redirectUrl: providerResult.redirectUrl });
@@ -361,6 +460,7 @@ router.post('/transactions/:id/cancel', auth, async (req, res) => {
         payment_status: 'cancelled',
         order_status: 'cancelled',
       });
+      await applyStockForPaymentStatus(order, 'cancelled').catch(() => {});
     }
   } catch (_) { /* order may already be cancelled */ }
   res.json({ transaction: updated });
@@ -386,6 +486,10 @@ router.post('/verify', auth, async (req, res) => {
         gateway_response: result.raw,
       });
       await pb.collection('orders').update(order.id, { payment_status: result.status });
+      // Server-verified result — this is the only place a gateway payment is
+      // allowed to move stock.
+      const fresh = await pb.collection('orders').getOne(order.id);
+      await applyStockForPaymentStatus(fresh, result.status).catch(() => {});
     }
   }
   const finalOrder = await pb.collection('orders').getOne(order.id);
@@ -433,6 +537,8 @@ async function applyWebhookUpdate(reference, status, raw) {
       gateway_response: raw,
     });
     await pb.collection('orders').update(txn.order, { payment_status: status });
+    const order = await pb.collection('orders').getOne(txn.order);
+    await applyStockForPaymentStatus(order, status).catch(() => {});
   } catch {
     // unknown reference — ignore
   }

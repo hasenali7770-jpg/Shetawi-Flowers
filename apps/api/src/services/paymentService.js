@@ -132,6 +132,9 @@ export async function computeOrderTotals(items, paymentMethod, settings, couponC
         unit_cents: unit,
         quantity: qty,
         total_cents: lineTotal,
+        // The design is kept on the line so stock can be re-derived later
+        // (payment retry, cancellation, restock) without the cart.
+        design: item.custom.design || null,
         custom: true,
       });
     } else {

@@ -6,6 +6,8 @@ import { useCart } from '@/hooks/useCart';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getProducts, getProductQuantities } from '@/api/EcommerceApi';
+import { useInventory } from '@/hooks/useInventory';
+import StockBadge from '@/components/StockBadge';
 
 const placeholderImage =
   'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTVlOWRmIi8+Cjwvc3ZnPgo=';
@@ -27,8 +29,14 @@ const ProductCard = ({ product, index, showRating }) => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { variantStock, maxAddable, refresh: refreshInventory } = useInventory();
 
   const displayVariant = useMemo(() => product.variants?.[0], [product]);
+  // Local (PocketBase) stock is authoritative; untracked products return null
+  // and behave exactly as they did before inventory existed.
+  const stock = variantStock(displayVariant?.id);
+  const soldOut =
+    !!stock && stock.track_inventory && (!stock.is_active || (stock.available ?? 0) <= 0);
   const hasSale = Boolean(displayVariant?.sale_price_in_cents);
   const displayPrice = hasSale
     ? displayVariant.sale_price_formatted
@@ -47,7 +55,17 @@ const ProductCard = ({ product, index, showRating }) => {
       }
       const defaultVariant = product.variants[0];
       try {
-        await addToCart(product, defaultVariant, 1, defaultVariant.inventory_quantity);
+        const cap = maxAddable(defaultVariant.id);
+        if (cap <= 0) {
+          throw new Error(t.inventory.soldOut);
+        }
+        await addToCart(
+          product,
+          defaultVariant,
+          1,
+          Number.isFinite(cap) ? cap : defaultVariant.inventory_quantity,
+        );
+        refreshInventory();
         toast({
           title: t.product.added,
           description: `${product.title} ${t.product.addedDesc}`,
@@ -60,7 +78,7 @@ const ProductCard = ({ product, index, showRating }) => {
         });
       }
     },
-    [product, addToCart, toast, navigate, t],
+    [product, addToCart, toast, navigate, t, maxAddable, refreshInventory],
   );
 
   return (
@@ -81,6 +99,9 @@ const ProductCard = ({ product, index, showRating }) => {
             className="aspect-[4/5] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="absolute bottom-3 start-3">
+            <StockBadge stock={stock} />
+          </div>
           {product.ribbon_text && (
             <span className="absolute top-3 start-3 rounded-full bg-background/95 px-3 py-1 text-[11px] font-medium tracking-wide text-primary shadow-sm">
               {product.ribbon_text}
@@ -111,10 +132,19 @@ const ProductCard = ({ product, index, showRating }) => {
       <button
         type="button"
         onClick={handleAddToCart}
-        className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-primary/25 bg-transparent text-sm font-medium text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground active:scale-[0.98]"
+        disabled={soldOut}
+        className={`mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
+          soldOut
+            ? 'cursor-not-allowed border-border bg-muted text-muted-foreground'
+            : 'border-primary/25 bg-transparent text-primary hover:bg-primary hover:text-primary-foreground'
+        }`}
       >
         <ShoppingBag className="h-4 w-4" strokeWidth={1.8} />
-        {product.variants?.length > 1 ? t.product.chooseSize : t.product.addToCart}
+        {soldOut
+          ? t.inventory.soldOut
+          : product.variants?.length > 1
+            ? t.product.chooseSize
+            : t.product.addToCart}
       </button>
     </motion.article>
   );
@@ -129,6 +159,7 @@ const ProductsList = ({
   onMeta,
 }) => {
   const { t } = useLanguage();
+  const { variantStock: stockLookup } = useInventory();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -219,9 +250,13 @@ const ProductsList = ({
     }
     if (filters.availability === 'in_stock') {
       list = list.filter((p) =>
-        (p.variants || []).some(
-          (v) => !v.manage_inventory || (v.inventory_quantity ?? 0) > 0,
-        ),
+        (p.variants || []).some((v) => {
+          const local = stockLookup(v.id);
+          if (local && local.track_inventory) {
+            return local.is_active && (local.available ?? 0) > 0;
+          }
+          return !v.manage_inventory || (v.inventory_quantity ?? 0) > 0;
+        }),
       );
     }
     if (filters.minPrice != null || filters.maxPrice != null) {
@@ -248,7 +283,7 @@ const ProductsList = ({
     });
 
     return list;
-  }, [products, query, filters, sort]);
+  }, [products, query, filters, sort, stockLookup]);
 
   useEffect(() => {
     onMeta?.({ total: filtered.length, loading });

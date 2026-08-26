@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ShoppingBag, Phone, Menu, X, Moon, Sun, Globe, Shield, Package } from 'lucide-react';
+import { ShoppingBag, Phone, Menu, X, Moon, Sun, Globe, Shield, Package, Boxes } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useCart } from '@/hooks/useCart';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -59,6 +59,17 @@ const SiteHeader = ({ onOpenCart }) => {
             >
               <Shield className="h-4 w-4" strokeWidth={1.7} />
               {t.admin.dashboard}
+            </NavLink>
+          )}
+          {isAdmin && (
+            <NavLink
+              to="/admin/inventory"
+              className={({ isActive }) =>
+                `flex items-center gap-1 text-sm tracking-wide transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`
+              }
+            >
+              <Boxes className="h-4 w-4" strokeWidth={1.7} />
+              {t.inventory.title}
             </NavLink>
           )}
           {user && (
@@ -170,6 +181,11 @@ const SiteHeader = ({ onOpenCart }) => {
             {isAdmin && (
               <Link to="/admin/payments" onClick={() => setOpen(false)} className="btn-outline mt-2">
                 <Shield className="h-4 w-4" /> {t.admin.dashboard}
+              </Link>
+            )}
+            {isAdmin && (
+              <Link to="/admin/inventory" onClick={() => setOpen(false)} className="btn-outline mt-2">
+                <Boxes className="h-4 w-4" /> {t.inventory.title}
               </Link>
             )}
             {user && (

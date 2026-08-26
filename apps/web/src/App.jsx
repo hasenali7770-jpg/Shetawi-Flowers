@@ -7,6 +7,7 @@ import SiteFooter from './components/SiteFooter';
 import ShoppingCart from './components/ShoppingCart';
 import IntroAnimation from './components/IntroAnimation';
 import { CartProvider } from './hooks/useCart';
+import { InventoryProvider } from './hooks/useInventory';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -28,6 +29,7 @@ import AdminPaymentsPage from './pages/admin/AdminPaymentsPage';
 import AdminPaymentSettingsPage from './pages/admin/AdminPaymentSettingsPage';
 import AdminOrdersPage from './pages/admin/AdminOrdersPage';
 import AdminReportingPage from './pages/admin/AdminReportingPage';
+import AdminInventoryPage from './pages/admin/AdminInventoryPage';
 import AdminRoute from './components/AdminRoute';
 
 function App() {
@@ -38,6 +40,7 @@ function App() {
       <LanguageProvider>
         <AuthProvider>
         <Router>
+          <InventoryProvider>
           <CartProvider>
             <ScrollToTop />
             <IntroAnimation />
@@ -65,6 +68,7 @@ function App() {
                   <Route path="/admin/payments/settings" element={<AdminRoute><AdminPaymentSettingsPage /></AdminRoute>} />
                   <Route path="/admin/orders" element={<AdminRoute><AdminOrdersPage /></AdminRoute>} />
                   <Route path="/admin/reporting" element={<AdminRoute><AdminReportingPage /></AdminRoute>} />
+                  <Route path="/admin/inventory" element={<AdminRoute><AdminInventoryPage /></AdminRoute>} />
                 </Routes>
               </main>
               <SiteFooter />
@@ -72,6 +76,7 @@ function App() {
             <ShoppingCart isCartOpen={isCartOpen} setIsCartOpen={setIsCartOpen} />
             <Toaster />
           </CartProvider>
+          </InventoryProvider>
         </Router>
         </AuthProvider>
       </LanguageProvider>

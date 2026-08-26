@@ -10,6 +10,8 @@ import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { paymentApi } from '@/lib/paymentClient';
+import { inventoryApi } from '@/lib/inventoryClient';
+import { useInventory } from '@/hooks/useInventory';
 import { formatCurrency } from '@/api/EcommerceApi';
 import { useToast } from '@/hooks/use-toast';
 import Reveal from '@/components/Reveal';
@@ -21,6 +23,7 @@ function CheckoutPage() {
   const { t, isRtl, lang } = useLanguage();
   const { cartItems, getCartTotal, clearCart, updateQuantity, removeFromCart } = useCart();
   const { user } = useAuth();
+  const { refresh: refreshInventory } = useInventory();
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -35,6 +38,13 @@ function CheckoutPage() {
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponLoading, setCouponLoading] = useState(false);
+
+  // Stock hold — the cart is reserved while the customer picks a payment
+  // method, so nobody else can buy the same last bouquet mid-checkout.
+  const [hold, setHold] = useState(null); // { expiresAt, ttlMinutes }
+  const [holdSecondsLeft, setHoldSecondsLeft] = useState(0);
+  const [stockError, setStockError] = useState(null);
+  const orderPlacedRef = useRef(false);
 
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -143,10 +153,56 @@ function CheckoutPage() {
           description: item.custom.description,
           priceInCents: item.custom.priceInCents,
           image: item.custom.image,
+          // The design drives which flowers, wrapping and add-ons the order
+          // consumes from stock.
+          design: item.custom.design || null,
         };
       }
       return base;
     });
+
+  // Take the hold when the customer reaches the payment step, and hand it back
+  // if they leave without placing the order.
+  useEffect(() => {
+    if (step < 1 || hold || cartItems.length === 0) return undefined;
+    let active = true;
+    inventoryApi
+      .reserve({ items: buildItems(), reservationCode: idempotencyRef.current })
+      .then((result) => {
+        if (!active) return;
+        setStockError(null);
+        setHold({ expiresAt: result.expiresAt, ttlMinutes: result.ttlMinutes });
+      })
+      .catch((err) => {
+        if (!active) return;
+        setStockError({ message: err.message, shortages: err.data?.shortages || [] });
+        refreshInventory();
+      });
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, cartItems.length]);
+
+  // Release the hold if the page is left without an order being placed.
+  useEffect(() => {
+    const code = idempotencyRef.current;
+    return () => {
+      if (!orderPlacedRef.current) {
+        inventoryApi.release(code).catch(() => {});
+      }
+    };
+  }, []);
+
+  // Countdown shown next to the payment methods.
+  useEffect(() => {
+    if (!hold?.expiresAt) return undefined;
+    const tick = () => {
+      const left = Math.max(0, Math.floor((new Date(hold.expiresAt).getTime() - Date.now()) / 1000));
+      setHoldSecondsLeft(left);
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [hold]);
 
   const applyCoupon = async () => {
     const code = couponInput.trim();
@@ -202,6 +258,8 @@ function CheckoutPage() {
         idempotencyKey: idempotencyRef.current,
       });
 
+      orderPlacedRef.current = true;
+      refreshInventory();
       if (result.redirectUrl) {
         window.location.href = result.redirectUrl;
         return;
@@ -210,6 +268,12 @@ function CheckoutPage() {
       navigate(`/payment/success?order=${result.order.id}`);
     } catch (err) {
       setPlacing(false);
+      if (err.data?.outOfStock) {
+        setStockError({ message: err.message, shortages: err.data.shortages || [] });
+        refreshInventory();
+        toast({ title: t.inventory.notEnough, description: t.inventory.notEnoughDesc, variant: 'destructive' });
+        return;
+      }
       const orderId = err.data?.order?.id;
       if (orderId) {
         navigate(`/payment/failed?order=${orderId}`);
@@ -321,6 +385,35 @@ function CheckoutPage() {
                   <h2 className="font-display text-2xl">{t.payment.stepPayment}</h2>
                 </div>
                 <p className="mb-5 text-sm text-muted-foreground">{t.payment.selectPayment}</p>
+
+                {stockError && (
+                  <div className="mb-5 rounded-2xl border border-destructive/40 bg-destructive/5 p-4">
+                    <p className="text-sm font-medium text-destructive">{t.inventory.notEnough}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{t.inventory.notEnoughDesc}</p>
+                    {stockError.shortages?.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                        {stockError.shortages.map((sh) => (
+                          <li key={sh.sku}>
+                            {sh.name} — {sh.available > 0 ? t.inventory.onlyLeft.replace('{n}', sh.available) : t.inventory.soldOut}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+
+                {hold && holdSecondsLeft > 0 && (
+                  <div className="mb-5 flex items-center gap-2 rounded-2xl border border-primary/25 bg-primary/5 px-4 py-3 text-xs text-primary">
+                    <Lock className="h-3.5 w-3.5" strokeWidth={1.9} />
+                    <span>
+                      {t.inventory.stockHeld.replace('{n}', Math.ceil(holdSecondsLeft / 60))}
+                      {' · '}
+                      {String(Math.floor(holdSecondsLeft / 60)).padStart(2, '0')}:
+                      {String(holdSecondsLeft % 60).padStart(2, '0')}
+                    </span>
+                  </div>
+                )}
+
                 {loadingMethods ? (
                   <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" /> {t.payment.processing}</div>
                 ) : enabledMethods.length === 0 ? (

@@ -6,3 +6,7 @@ dist/
 # PocketBase runtime data (local database, not source)
 apps/pocketbase/pb_data/
 apps/pocketbase/pocketbase
+
+# Build/runtime artifacts
+apps/web/public/llms.txt
+vault/
