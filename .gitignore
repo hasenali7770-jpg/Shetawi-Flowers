@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# PocketBase runtime data (local database, not source)
+apps/pocketbase/pb_data/
+apps/pocketbase/pocketbase

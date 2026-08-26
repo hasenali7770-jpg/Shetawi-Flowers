@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+@layer base {
+  :root {
+    /* Light — olive luxury */
+    --background: 48 28% 97%;
+    --foreground: 80 12% 12%;
+    --card: 45 30% 99%;
+    --card-foreground: 80 12% 12%;
+    --popover: 45 30% 99%;
+    --popover-foreground: 80 12% 12%;
+    --primary: 348 62% 32%;
+    --primary-foreground: 48 30% 98%;
+    --secondary: 70 18% 90%;
+    --secondary-foreground: 80 14% 18%;
+    --muted: 70 14% 92%;
+    --muted-foreground: 80 8% 38%;
+    --accent: 70 22% 32%;
+    --accent-foreground: 48 30% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 70 12% 84%;
+    --input: 70 12% 84%;
+    --ring: 348 62% 32%;
+    --radius: 0.75rem;
+    --olive: 70 22% 32%;
+    --olive-deep: 70 18% 22%;
+    --gold: 42 45% 52%;
+    --blush: 348 40% 94%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 80 10% 7%;
+    --foreground: 48 20% 96%;
+    --card: 80 10% 10%;
+    --card-foreground: 48 20% 96%;
+    --popover: 80 10% 10%;
+    --popover-foreground: 48 20% 96%;
+    --primary: 348 58% 48%;
+    --primary-foreground: 48 30% 98%;
+    --secondary: 70 12% 16%;
+    --secondary-foreground: 48 20% 96%;
+    --muted: 70 10% 14%;
+    --muted-foreground: 48 10% 68%;
+    --accent: 70 18% 38%;
+    --accent-foreground: 48 30% 98%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 70 10% 18%;
+    --input: 70 10% 18%;
+    --ring: 348 58% 48%;
+    --olive: 70 18% 42%;
+    --olive-deep: 70 14% 16%;
+    --gold: 42 40% 58%;
+    --blush: 348 20% 18%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply text-foreground antialiased;
+    background:
+      radial-gradient(120% 90% at 12% 8%, hsl(70 24% 94%) 0%, transparent 46%),
+      radial-gradient(120% 90% at 88% 92%, hsl(348 40% 94%) 0%, transparent 50%),
+      radial-gradient(140% 120% at 50% 50%, hsl(48 30% 99%) 0%, transparent 70%),
+      linear-gradient(135deg, hsl(48 30% 99%) 0%, hsl(70 18% 96%) 55%, hsl(348 30% 97%) 100%);
+    background-attachment: fixed;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  .dark body {
+    background:
+      radial-gradient(120% 90% at 12% 8%, hsl(70 14% 14%) 0%, transparent 46%),
+      radial-gradient(120% 90% at 88% 92%, hsl(348 20% 16%) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(80 10% 7%) 0%, hsl(70 10% 9%) 100%);
+    background-attachment: fixed;
+  }
+  .font-display {
+    font-family: "Cormorant Garamond", "Cairo", serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground transition-all duration-200 hover:brightness-110 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-foreground/20 bg-transparent px-7 text-sm font-medium transition-colors duration-200 hover:bg-foreground/5 active:scale-[0.98];
+  }
+  .btn-olive {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-sm font-medium text-white transition-all duration-200 active:scale-[0.98];
+    background-color: hsl(var(--olive));
+  }
+  .section-rail {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8;
+  }
+  .paper-grain {
+    background-image: radial-gradient(hsl(var(--olive) / 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .sf-input {
+    @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .sf-input::placeholder {
+    @apply text-muted-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  #shetawiIntro,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}

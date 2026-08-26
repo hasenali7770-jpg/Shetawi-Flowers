@@ -1,0 +1,382 @@
+/* Shetawi Flowers — full-screen cinematic intro */
+
+#shetawiIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  background: #0a100a;
+  opacity: 1;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+#shetawiIntro.sf-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sf-image {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  background-image: var(--sf-intro-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform-origin: 50% 48%;
+  will-change: transform, filter;
+  animation: flowerIntro 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sf-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 48%,
+    transparent 8%,
+    rgba(8, 14, 8, 0.22) 48%,
+    rgba(4, 8, 4, 0.72) 100%
+  );
+  z-index: 1;
+}
+
+.sf-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(58vw, 460px);
+  height: min(58vw, 460px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 88, 0.38) 0%,
+    rgba(180, 140, 55, 0.14) 38%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  animation: glow 6.2s ease-in-out forwards;
+}
+
+#sfPetals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sf-petal {
+  position: absolute;
+  top: -12%;
+  width: var(--p-size, 10px);
+  height: calc(var(--p-size, 10px) * 1.4);
+  border-radius: 60% 40% 60% 40%;
+  background: radial-gradient(
+    ellipse at 35% 28%,
+    rgba(255, 248, 240, 0.95),
+    rgba(196, 42, 63, 0.78) 55%,
+    rgba(90, 18, 30, 0.5)
+  );
+  opacity: 0;
+  filter: blur(0.25px);
+  will-change: transform, opacity;
+  animation-name: petalFall;
+  animation-timing-function: cubic-bezier(0.33, 0.02, 0.45, 1);
+  animation-fill-mode: forwards;
+  animation-duration: var(--p-dur, 5.5s);
+  animation-delay: var(--p-delay, 0s);
+  left: var(--p-left, 50%);
+  --p-x: 0px;
+  --p-rot: 180deg;
+}
+
+.sf-petal--gold {
+  background: radial-gradient(
+    ellipse at 35% 28%,
+    rgba(255, 236, 180, 0.95),
+    rgba(212, 175, 88, 0.72) 55%,
+    rgba(120, 85, 30, 0.45)
+  );
+}
+
+.sf-petal--cream {
+  background: radial-gradient(
+    ellipse at 35% 28%,
+    rgba(255, 255, 255, 0.96),
+    rgba(240, 230, 210, 0.78) 58%,
+    rgba(190, 170, 140, 0.4)
+  );
+}
+
+.sf-logo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: logoShow 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.sf-logo-circle {
+  width: clamp(3.25rem, 8vw, 4.5rem);
+  height: clamp(3.25rem, 8vw, 4.5rem);
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 88, 0.55);
+  box-shadow:
+    0 0 0 4px rgba(212, 175, 88, 0.08),
+    0 0 28px rgba(212, 175, 88, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8d5a3;
+  font-family: "Cormorant Garamond", "Cairo", serif;
+  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: radial-gradient(circle at 40% 35%, rgba(40, 48, 32, 0.55), rgba(12, 18, 12, 0.35));
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sf-logo h1 {
+  margin: 0;
+  padding: 0;
+  color: #e8d5a3;
+  font-family: "Cormorant Garamond", "Cairo", serif;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 5.5vw, 3.15rem);
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1.1;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.sf-logo-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(232, 213, 163, 0.88);
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  font-size: clamp(0.65rem, 1.6vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+}
+
+.sf-logo-line::before,
+.sf-logo-line::after {
+  content: "";
+  display: block;
+  width: clamp(1.25rem, 4vw, 2.25rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 88, 0.7), transparent);
+}
+
+#sfSkip {
+  position: absolute;
+  z-index: 6;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(1.25rem, env(safe-area-inset-right));
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 213, 163, 0.35);
+  background: rgba(12, 18, 12, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(245, 236, 210, 0.94);
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0;
+  animation: sfSkipIn 0.55s ease 0.85s forwards;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+#sfSkip:hover {
+  background: rgba(212, 175, 88, 0.18);
+  border-color: rgba(232, 213, 163, 0.55);
+}
+
+#sfSkip:active {
+  transform: scale(0.98);
+}
+
+#sfSkip:focus-visible {
+  outline: 2px solid rgba(212, 175, 88, 0.7);
+  outline-offset: 3px;
+}
+
+@keyframes flowerIntro {
+  0% {
+    transform: scale(1.45);
+    filter: blur(6px) brightness(0.55);
+  }
+  28% {
+    filter: blur(2px) brightness(0.82);
+  }
+  55% {
+    transform: scale(1.14);
+    filter: blur(0.4px) brightness(1);
+  }
+  82% {
+    transform: scale(1.08);
+    filter: blur(0) brightness(1.04);
+  }
+  100% {
+    transform: scale(1.07);
+    filter: blur(0) brightness(0.98);
+  }
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  30% {
+    opacity: 0.15;
+  }
+  48% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+}
+
+@keyframes logoShow {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.88);
+    filter: blur(4px);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.03);
+    filter: blur(0);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.55);
+  }
+  10% {
+    opacity: var(--p-op, 0.75);
+  }
+  85% {
+    opacity: var(--p-op, 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-x, 40px), 118vh, 0) rotate(var(--p-rot, 200deg)) scale(1);
+  }
+}
+
+@keyframes sfSkipIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .sf-image {
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+  }
+
+  .sf-glow {
+    width: min(78vw, 300px);
+    height: min(78vw, 300px);
+  }
+
+  .sf-logo h1 {
+    letter-spacing: 0.2em;
+    text-indent: 0.2em;
+  }
+
+  .sf-logo-line {
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-image,
+  .sf-glow,
+  .sf-logo,
+  .sf-petal,
+  #sfSkip {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .sf-image {
+    transform: scale(1.07);
+    filter: brightness(0.98);
+  }
+
+  .sf-logo {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: none;
+  }
+
+  .sf-glow {
+    opacity: 0.55;
+  }
+
+  #sfSkip {
+    opacity: 1;
+  }
+
+  .sf-petal {
+    display: none;
+  }
+}
