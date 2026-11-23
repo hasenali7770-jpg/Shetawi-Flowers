@@ -1,0 +1,52 @@
+{
+  "spec": "Parsers used by seed import, media and auth (sections 9.1, 9.4, 10, 12).",
+  "reps": [
+    { "input": "8–10", "expected": { "repsMin": 8, "repsMax": 10, "timeSecMin": null, "timeSecMax": null, "perSide": false } },
+    { "input": "8-10", "expected": { "repsMin": 8, "repsMax": 10, "timeSecMin": null, "timeSecMax": null, "perSide": false } },
+    { "input": "10", "expected": { "repsMin": 10, "repsMax": null, "timeSecMin": null, "timeSecMax": null, "perSide": false } },
+    { "input": "30–45 ثانية", "expected": { "repsMin": 0, "repsMax": null, "timeSecMin": 30, "timeSecMax": 45, "perSide": false } },
+    { "input": "60 ثانية", "expected": { "repsMin": 0, "repsMax": null, "timeSecMin": 60, "timeSecMax": null, "perSide": false } },
+    { "input": "8–10 لكل رجل", "expected": { "repsMin": 8, "repsMax": 10, "timeSecMin": null, "timeSecMax": null, "perSide": true } },
+    { "input": "10 لكل رجل", "expected": { "repsMin": 10, "repsMax": null, "timeSecMin": null, "timeSecMax": null, "perSide": true } },
+    { "input": "١٢–١٥", "expected": { "repsMin": 12, "repsMax": 15, "timeSecMin": null, "timeSecMax": null, "perSide": false } },
+    { "input": "abc", "expected": null },
+    { "input": "10–8", "expected": null }
+  ],
+  "youtube": [
+    { "input": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "expected": { "id": "dQw4w9WgXcQ", "startSec": null } },
+    { "input": "https://youtu.be/dQw4w9WgXcQ?t=42", "expected": { "id": "dQw4w9WgXcQ", "startSec": 42 } },
+    { "input": "https://youtube.com/shorts/dQw4w9WgXcQ", "expected": { "id": "dQw4w9WgXcQ", "startSec": null } },
+    { "input": "https://m.youtube.com/watch?v=dQw4w9WgXcQ&t=1m5s", "expected": { "id": "dQw4w9WgXcQ", "startSec": 65 } },
+    { "input": "https://www.youtube.com/embed/dQw4w9WgXcQ?start=30", "expected": { "id": "dQw4w9WgXcQ", "startSec": 30 } },
+    { "input": "www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ", "expected": { "id": "dQw4w9WgXcQ", "startSec": null } },
+    { "input": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ", "expected": { "id": "dQw4w9WgXcQ", "startSec": null } },
+    { "input": "https://vimeo.com/123456", "expected": null },
+    { "input": "https://www.youtube.com/watch?v=short", "expected": null },
+    { "input": "https://evil.com/youtube.com/watch?v=dQw4w9WgXcQ", "expected": null },
+    { "input": "javascript:alert(1)", "expected": null }
+  ],
+  "iraqPhone": [
+    { "input": "07701234567", "expected": "+9647701234567" },
+    { "input": "+964 770 123 4567", "expected": "+9647701234567" },
+    { "input": "009647801234567", "expected": "+9647801234567" },
+    { "input": "7501234567", "expected": "+9647501234567" },
+    { "input": "٠٧٧٠١٢٣٤٥٦٧", "expected": "+9647701234567" },
+    { "input": "+964-750-123-4567", "expected": "+9647501234567" },
+    { "input": "0770123456", "expected": null },
+    { "input": "+9646701234567", "expected": null },
+    { "input": "+14155550123", "expected": null },
+    { "input": "", "expected": null }
+  ],
+  "arabicNormalize": [
+    { "input": "أُرْزٌ", "expected": "ارز" },
+    { "input": "إبراهيم", "expected": "ابراهيم" },
+    { "input": "آمنة", "expected": "امنه" },
+    { "input": "صمونة", "expected": "صمونه" },
+    { "input": "مستشفى", "expected": "مستشفي" },
+    { "input": "كـــباب", "expected": "كباب" },
+    { "input": "کباب", "expected": "كباب" },
+    { "input": "چای", "expected": "چاي" },
+    { "input": "  Leg   PRESS ", "expected": "leg press" },
+    { "input": "ھێلکە", "expected": "هێلكه" }
+  ]
+}

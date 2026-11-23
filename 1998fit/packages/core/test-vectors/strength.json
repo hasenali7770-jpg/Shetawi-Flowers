@@ -1,0 +1,43 @@
+{
+  "spec": "Section 11.4.",
+  "e1rm": [
+    { "weightKg": "80", "reps": 8, "expected": "101.33" },
+    { "weightKg": "100", "reps": 5, "expected": "116.67" },
+    { "weightKg": "60", "reps": 12, "expected": "84.00" },
+    { "weightKg": "100", "reps": 1, "expected": "100.00" },
+    { "weightKg": "50", "reps": 15, "expected": null },
+    { "weightKg": "50", "reps": 0, "expected": null }
+  ],
+  "tonnage": [
+    { "name": "warm-ups excluded, incomplete excluded",
+      "sets": [ { "weightKg": "40", "reps": 10, "warmup": true, "completed": true },
+                { "weightKg": "80", "reps": 8, "warmup": false, "completed": true },
+                { "weightKg": "80", "reps": 7, "warmup": false, "completed": true },
+                { "weightKg": "80", "reps": 6, "warmup": false, "completed": false },
+                { "weightKg": "0", "reps": 15, "warmup": false, "completed": true } ],
+      "expectedKg": "1200" }
+  ],
+  "weightRounding": [
+    { "kg": "81.3", "step": "0.5", "expected": "81.5" },
+    { "kg": "81.2", "step": "0.5", "expected": "81" },
+    { "kg": "81.25", "step": "0.5", "expected": "81.5" },
+    { "kg": "76.0", "step": "1.25", "expected": "76.25" },
+    { "kg": "77.4", "step": "2", "expected": "78" },
+    { "kg": "76.95", "step": "0.5", "expected": "77" }
+  ],
+  "dumbbellRounding": [
+    { "kg": "23", "available": ["10", "12", "14", "16", "18", "20", "22.5", "25"], "expected": "22.5" },
+    { "kg": "23.75", "available": ["10", "12", "14", "16", "18", "20", "22.5", "25"], "expected": "25" },
+    { "kg": "40", "available": ["10", "12", "14"], "expected": "14" }
+  ],
+  "deloadSets": [
+    { "sets": 4, "expected": 2 }, { "sets": 3, "expected": 2 }, { "sets": 2, "expected": 1 }, { "sets": 1, "expected": 1 }, { "sets": 5, "expected": 3 }
+  ],
+  "sessionDuration": [
+    { "name": "C1 day A", "items": [ { "sets": 3, "restSec": 120 }, { "sets": 3, "restSec": 120 }, { "sets": 3, "restSec": 90 }, { "sets": 2, "restSec": 90 }, { "sets": 2, "restSec": 60 }, { "sets": 3, "restSec": 45 } ],
+      "expectedSeconds": 1900, "expectedMinutes": 30 },
+    { "name": "single item 1 set", "items": [ { "sets": 1, "restSec": 180 } ], "expectedSeconds": 100, "expectedMinutes": 0 },
+    { "name": "C2 upper 1", "items": [ { "sets": 4, "restSec": 180 }, { "sets": 4, "restSec": 150 }, { "sets": 3, "restSec": 120 }, { "sets": 3, "restSec": 120 }, { "sets": 2, "restSec": 75 }, { "sets": 2, "restSec": 75 } ],
+      "expectedSeconds": 2700, "expectedMinutes": 45 }
+  ]
+}

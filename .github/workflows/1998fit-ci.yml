@@ -1,0 +1,77 @@
+name: 1998fit CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['1998fit/**', '.github/workflows/1998fit-ci.yml']
+  pull_request:
+    paths: ['1998fit/**', '.github/workflows/1998fit-ci.yml']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: 1998fit
+
+jobs:
+  node:
+    name: lint · typecheck · unit · e2e · build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: 1998fit/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: 1998fit/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - name: Generated files are up to date (tokens, i18n, RLS migration)
+        run: |
+          node packages/brand/scripts/build-tokens.mjs --check
+          node packages/i18n/scripts/build.mjs --check
+          node apps/api/scripts/check-rls-migration.mjs
+      - name: i18n gate (missing keys, unused keys, placeholders, Arabic plurals)
+        run: pnpm i18n:check
+      - run: pnpm --filter @1998fit/core build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: API e2e (Testcontainers Postgres 16 + Redis)
+        run: pnpm --filter @1998fit/api test:e2e
+      - run: pnpm build
+      - name: Dependency audit
+        run: pnpm audit --prod --audit-level high
+
+  flutter:
+    name: flutter analyze · test (shared calc vectors)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 1998fit/apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: '3.50.1', channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - name: Generated localizations are committed
+        run: git diff --exit-code -- lib/l10n/gen
+      - run: flutter analyze
+      - run: flutter test
+      - name: Debug APK (PR artifact)
+        run: flutter build apk --debug --split-per-abi
+      - uses: actions/upload-artifact@v4
+        with: { name: apk-debug, path: 1998fit/apps/mobile/build/app/outputs/flutter-apk/*.apk, retention-days: 7 }
+
+  images:
+    name: docker images build
+    runs-on: ubuntu-24.04
+    needs: node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - run: docker build -f infra/docker/api.Dockerfile -t fit1998-api .
+      - run: docker build -f infra/docker/web.Dockerfile -t fit1998-web .

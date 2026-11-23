@@ -1,0 +1,35 @@
+{
+  "spec": "Section 11.3. Stored values rounded to 2 dp; display rounded to integer; rounding = half away from zero; totals from stored values, rounded once.",
+  "items": [
+    { "name": "egg x3 (150 g)", "per100g": { "kcal": "144.00", "protein_g": "12.6", "carbs_g": "0.8", "fat_g": "9.6" }, "grams": "150",
+      "expected": { "stored": { "kcal": "216.00", "protein_g": "18.90", "carbs_g": "1.20", "fat_g": "14.40" }, "display": { "kcal": 216, "protein_g": 19 } } },
+    { "name": "cooked rice 190 g", "per100g": { "kcal": "130.00", "protein_g": "2.7", "carbs_g": "28.0", "fat_g": "0.3" }, "grams": "190",
+      "expected": { "stored": { "kcal": "247.00", "protein_g": "5.13", "carbs_g": "53.20", "fat_g": "0.57" }, "display": { "kcal": 247, "protein_g": 5 } } },
+    { "name": "grilled chicken breast 150 g", "per100g": { "kcal": "165.00", "protein_g": "31.0", "carbs_g": "0.0", "fat_g": "3.6" }, "grams": "150",
+      "expected": { "stored": { "kcal": "247.50", "protein_g": "46.50", "carbs_g": "0.00", "fat_g": "5.40" }, "display": { "kcal": 248, "protein_g": 47 } } }
+  ],
+  "dayTotals": [
+    { "name": "day = egg + rice + chicken", "storedKcal": ["216.00", "247.00", "247.50"], "expected": { "total": "710.50", "display": 711 } },
+    { "name": "two items 100.40 + 100.40 (sum of rounded would be 200)", "storedKcal": ["100.40", "100.40"], "expected": { "total": "200.80", "display": 201 } }
+  ],
+  "recipes": [
+    { "name": "A 300 g @100 + B 100 g @200, yield 350 g",
+      "ingredients": [ { "grams": "300", "per100g": { "kcal": "100", "protein_g": "0", "carbs_g": "0", "fat_g": "0" } },
+                       { "grams": "100", "per100g": { "kcal": "200", "protein_g": "0", "carbs_g": "0", "fat_g": "0" } } ],
+      "cookedYieldGrams": "350",
+      "expected": { "per100g": { "kcal": "142.86", "protein_g": "0.00", "carbs_g": "0.00", "fat_g": "0.00" }, "displayKcal": 143 } }
+  ],
+  "portions": [
+    { "name": "samoon half piece", "portionGrams": "80", "portionQty": "0.5", "per100g": { "kcal": "262.50", "protein_g": "8.8", "carbs_g": "52.5", "fat_g": "1.5" },
+      "expected": { "grams": "40.00", "stored": { "kcal": "105.00", "protein_g": "3.52", "carbs_g": "21.00", "fat_g": "0.60" }, "displayKcal": 105 } }
+  ],
+  "rounding": [
+    { "value": "0.5", "dp": 0, "expected": "1" },
+    { "value": "-0.5", "dp": 0, "expected": "-1" },
+    { "value": "2.5", "dp": 0, "expected": "3" },
+    { "value": "236.5", "dp": 0, "expected": "237" },
+    { "value": "1.005", "dp": 2, "expected": "1.01" },
+    { "value": "142.857142857", "dp": 2, "expected": "142.86" },
+    { "value": "-2.345", "dp": 2, "expected": "-2.35" }
+  ]
+}

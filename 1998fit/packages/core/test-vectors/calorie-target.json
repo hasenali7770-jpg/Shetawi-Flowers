@@ -1,0 +1,24 @@
+{
+  "spec": "Section 11.1 Mifflin-St Jeor. Decimals as strings.",
+  "notes": [
+    "Vector 2 carbs: the spec table printed 236, but (1810 - 108*4 - 48*9)/4 = 236.5 and the section-11 rounding rule (round half away from zero, also used by vector 11.2a: round(242.5)=243) gives 237. Corrected here; flagged for human confirmation in docs/reports/phase-0.md."
+  ],
+  "cases": [
+    { "name": "1 male fat loss", "input": { "sex": "MALE", "ageYears": 30, "weightKg": "82", "heightCm": "178", "activity": "DAYS_4_5", "goal": "FAT_LOSS" },
+      "expected": { "bmr": "1787.5", "tdee": "2770.625", "targetKcal": 2370, "proteinG": 164, "carbsG": 280, "fatG": 66, "clamped": false, "requiresSpecialist": false } },
+    { "name": "2 female maintain", "input": { "sex": "FEMALE", "ageYears": 28, "weightKg": "60", "heightCm": "163", "activity": "DAYS_3", "goal": "MAINTAIN" },
+      "expected": { "bmr": "1317.75", "tdee": "1811.90625", "targetKcal": 1810, "proteinG": 108, "carbsG": 237, "fatG": 48, "clamped": false, "requiresSpecialist": false } },
+    { "name": "3 male muscle gain", "input": { "sex": "MALE", "ageYears": 22, "weightKg": "70", "heightCm": "175", "activity": "DAYS_6", "goal": "MUSCLE_GAIN" },
+      "expected": { "bmr": "1688.75", "tdee": "2913.09375", "targetKcal": 3160, "proteinG": 126, "carbsG": 538, "fatG": 56, "clamped": false, "requiresSpecialist": false } },
+    { "name": "4 female fat loss clamped at floor", "input": { "sex": "FEMALE", "ageYears": 45, "weightKg": "52", "heightCm": "155", "activity": "DAYS_3", "goal": "FAT_LOSS" },
+      "expected": { "bmr": "1102.75", "tdee": "1516.28125", "targetKcal": 1200, "proteinG": 104, "carbsG": 102, "fatG": 42, "clamped": true, "requiresSpecialist": true } }
+  ],
+  "invalid": [
+    { "name": "age 17", "input": { "sex": "MALE", "ageYears": 17, "weightKg": "70", "heightCm": "175", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "ageYears" },
+    { "name": "age 81", "input": { "sex": "MALE", "ageYears": 81, "weightKg": "70", "heightCm": "175", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "ageYears" },
+    { "name": "weight 34", "input": { "sex": "MALE", "ageYears": 30, "weightKg": "34", "heightCm": "175", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "weightKg" },
+    { "name": "weight 251", "input": { "sex": "MALE", "ageYears": 30, "weightKg": "251", "heightCm": "175", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "weightKg" },
+    { "name": "height 129", "input": { "sex": "FEMALE", "ageYears": 30, "weightKg": "60", "heightCm": "129", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "heightCm" },
+    { "name": "height 221", "input": { "sex": "FEMALE", "ageYears": 30, "weightKg": "60", "heightCm": "221", "activity": "DAYS_3", "goal": "MAINTAIN" }, "errorField": "heightCm" }
+  ]
+}

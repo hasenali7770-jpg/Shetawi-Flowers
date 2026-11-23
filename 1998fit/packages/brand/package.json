@@ -1,0 +1,9 @@
+{
+  "name": "@1998fit/brand",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "test": "node scripts/build-tokens.mjs --check && node scripts/contrast.mjs"
+  }
+}

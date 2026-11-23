@@ -1,0 +1,23 @@
+{
+  "spec": "Section 11.5. Times in ms since epoch (t0 = 1700000000000).",
+  "session": [
+    { "name": "running", "startedAt": 1700000000000, "pausedMs": 0, "pausedAt": null, "now": 1700000600000, "expectedElapsedMs": 600000 },
+    { "name": "with 2 min paused", "startedAt": 1700000000000, "pausedMs": 120000, "pausedAt": null, "now": 1700000600000, "expectedElapsedMs": 480000 },
+    { "name": "currently paused since t0+5min", "startedAt": 1700000000000, "pausedMs": 0, "pausedAt": 1700000300000, "now": 1700000600000, "expectedElapsedMs": 300000 },
+    { "name": "clock went backwards (never negative)", "startedAt": 1700000000000, "pausedMs": 0, "pausedAt": null, "now": 1699999990000, "expectedElapsedMs": 0 }
+  ],
+  "rest": [
+    { "name": "background 60 s then foreground", "completedAt": 1700000000000, "restSec": 120, "adjustments": [], "now": 1700000060000,
+      "expected": { "endsAt": 1700000120000, "remainingMs": 60000, "finished": false, "notifyAt": 1700000120000 } },
+    { "name": "killed, reopened at t0+130 s", "completedAt": 1700000000000, "restSec": 120, "adjustments": [], "now": 1700000130000,
+      "expected": { "endsAt": 1700000120000, "remainingMs": 0, "finished": true, "notifyAt": 1700000120000 } },
+    { "name": "+30 s at t0+10 s", "completedAt": 1700000000000, "restSec": 120, "adjustments": ["+30"], "now": 1700000010000,
+      "expected": { "endsAt": 1700000150000, "remainingMs": 140000, "finished": false, "notifyAt": 1700000150000 } },
+    { "name": "-15 s twice", "completedAt": 1700000000000, "restSec": 60, "adjustments": ["-15", "-15"], "now": 1700000000000,
+      "expected": { "endsAt": 1700000030000, "remainingMs": 30000, "finished": false, "notifyAt": 1700000030000 } },
+    { "name": "-15 s cannot go before now", "completedAt": 1700000000000, "restSec": 20, "adjustments": ["-15", "-15"], "now": 1700000000000,
+      "expected": { "endsAt": 1700000000000, "remainingMs": 0, "finished": true, "notifyAt": null } },
+    { "name": "skip cancels", "completedAt": 1700000000000, "restSec": 90, "adjustments": ["skip"], "now": 1700000005000,
+      "expected": { "endsAt": 1700000005000, "remainingMs": 0, "finished": true, "notifyAt": null } }
+  ]
+}

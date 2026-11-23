@@ -1,0 +1,56 @@
+# Local stack: `docker compose -f infra/docker-compose.yml up --build` (or `pnpm stack:up`).
+# Web: http://localhost:8080 · API: http://localhost:3000/v1 (docs at /v1/docs) · Mailhog: http://localhost:8025
+# MinIO console: http://localhost:9001 · OTP codes for phones are printed by the API's fake SMS provider:
+#   docker compose -f infra/docker-compose.yml logs -f api | grep "OTP for"
+name: fit1998
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: postgres }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data, ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d fit1998"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+  minio:
+    # MinIO no longer publishes community images on Docker Hub; Bitnami's legacy image is the same server.
+    image: bitnamilegacy/minio:2025.4.22
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio-dev-password
+      MINIO_DEFAULT_BUCKETS: public-media:download,private-media:none
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/bitnami/minio/data]
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports: ["1025:1025", "8025:8025"]
+  api:
+    build: { context: .., dockerfile: infra/docker/api.Dockerfile }
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    environment:
+      APP_ENV: development
+      PORT: "3000"
+      DATABASE_URL: postgresql://fit_app:fit_app@postgres:5432/fit1998
+      DATABASE_SYSTEM_URL: postgresql://fit_owner:fit_owner@postgres:5432/fit1998
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-only-change-me-at-least-32-characters-long
+      OTP_PEPPER: dev-only-pepper-change-me-32-characters-min
+      SMS_PROVIDER: fake
+      EMAIL_PROVIDER: smtp
+      SMTP_URL: smtp://mailhog:1025
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "true"
+    ports: ["3000:3000"]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://localhost:3000/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 5s, retries: 30 }
+  web:
+    build: { context: .., dockerfile: infra/docker/web.Dockerfile }
+    depends_on: [api]
+    ports: ["8080:8080"]
+volumes:
+  pgdata:
+  miniodata:

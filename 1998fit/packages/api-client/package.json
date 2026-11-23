@@ -1,0 +1,7 @@
+{
+  "name": "@1998fit/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenAPI document of the API (regenerate: pnpm --filter @1998fit/api openapi). A typed client is generated from it in phase 1.",
+  "files": ["openapi.json"]
+}

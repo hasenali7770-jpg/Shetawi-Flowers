@@ -1,0 +1,16 @@
+{
+  "name": "@1998fit/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "messages"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/build.mjs --check"
+  },
+  "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "2.11.4"
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#111214"/>
+  <g transform="translate(360 680) scale(3)" color="#FF5A1F">
+    <circle cx="38" cy="44" r="18" fill="none" stroke="currentColor" stroke-width="10"/>
+    <line x1="56" y1="44" x2="56" y2="94" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="88" cy="37" r="13" fill="none" stroke="currentColor" stroke-width="10"/>
+    <circle cx="88" cy="74" r="18" fill="none" stroke="currentColor" stroke-width="10"/>
+  </g>
+  <text x="540" y="1120" text-anchor="middle" fill="#F4EFE6" font-family="Readex Pro, sans-serif" font-weight="700" font-size="88" letter-spacing="8">1998 FIT</text>
+</svg>

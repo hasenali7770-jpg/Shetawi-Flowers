@@ -1,0 +1,1614 @@
+{
+ "exercises": [
+  {
+   "key": "back_squat",
+   "name": {
+    "ar": "سكوات بالبار",
+    "en": "Back Squat",
+    "ckb": null
+   }
+  },
+  {
+   "key": "bench_press",
+   "name": {
+    "ar": "بنش برس بالبار",
+    "en": "Bench Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "lat_pulldown",
+   "name": {
+    "ar": "سحب أمامي",
+    "en": "Lat Pulldown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "seated_db_press",
+   "name": {
+    "ar": "ضغط أكتاف دمبل جالس",
+    "en": "Seated DB Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "leg_curl",
+   "name": {
+    "ar": "ليغ كيرل",
+    "en": "Leg Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "plank",
+   "name": {
+    "ar": "بلانك",
+    "en": "Plank",
+    "ckb": null
+   }
+  },
+  {
+   "key": "db_romanian_deadlift",
+   "name": {
+    "ar": "ديدلفت روماني بالدمبل",
+    "en": "DB Romanian Deadlift",
+    "ckb": null
+   }
+  },
+  {
+   "key": "incline_db_press",
+   "name": {
+    "ar": "ضغط دمبل مائل",
+    "en": "Incline DB Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "seated_cable_row",
+   "name": {
+    "ar": "تجديف كيبل جالس",
+    "en": "Seated Cable Row",
+    "ckb": null
+   }
+  },
+  {
+   "key": "leg_press",
+   "name": {
+    "ar": "ليغ برس",
+    "en": "Leg Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "lateral_raise",
+   "name": {
+    "ar": "رفرفة جانبية",
+    "en": "Lateral Raise",
+    "ckb": null
+   }
+  },
+  {
+   "key": "db_curl",
+   "name": {
+    "ar": "باي سبس دمبل",
+    "en": "DB Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "triceps_pushdown",
+   "name": {
+    "ar": "تراي سبس كيبل",
+    "en": "Triceps Pushdown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "barbell_row",
+   "name": {
+    "ar": "تجديف بالبار",
+    "en": "Barbell Row",
+    "ckb": null
+   }
+  },
+  {
+   "key": "overhead_press",
+   "name": {
+    "ar": "ضغط أكتاف واقف",
+    "en": "Overhead Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "pull_up_pulldown",
+   "name": {
+    "ar": "عقلة أو سحب أمامي",
+    "en": "Pull-up / Pulldown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "barbell_curl",
+   "name": {
+    "ar": "باي سبس بالبار",
+    "en": "Barbell Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "skull_crusher",
+   "name": {
+    "ar": "تراي فرنسي",
+    "en": "Skull Crusher",
+    "ckb": null
+   }
+  },
+  {
+   "key": "romanian_deadlift",
+   "name": {
+    "ar": "ديدلفت روماني بالبار",
+    "en": "Romanian Deadlift",
+    "ckb": null
+   }
+  },
+  {
+   "key": "standing_calf_raise",
+   "name": {
+    "ar": "سمانة واقف",
+    "en": "Standing Calf Raise",
+    "ckb": null
+   }
+  },
+  {
+   "key": "cable_crunch",
+   "name": {
+    "ar": "كرنش كيبل",
+    "en": "Cable Crunch",
+    "ckb": null
+   }
+  },
+  {
+   "key": "one_arm_db_row",
+   "name": {
+    "ar": "تجديف دمبل بيد واحدة",
+    "en": "One-arm DB Row",
+    "ckb": null
+   }
+  },
+  {
+   "key": "cable_fly",
+   "name": {
+    "ar": "فلاي كيبل",
+    "en": "Cable Fly",
+    "ckb": null
+   }
+  },
+  {
+   "key": "face_pull",
+   "name": {
+    "ar": "فيس بول",
+    "en": "Face Pull",
+    "ckb": null
+   }
+  },
+  {
+   "key": "hammer_curl",
+   "name": {
+    "ar": "هامر كيرل",
+    "en": "Hammer Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "rope_pushdown",
+   "name": {
+    "ar": "تراي حبل",
+    "en": "Rope Pushdown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "hip_thrust",
+   "name": {
+    "ar": "هيب ثرست",
+    "en": "Hip Thrust",
+    "ckb": null
+   }
+  },
+  {
+   "key": "bulgarian_split_squat",
+   "name": {
+    "ar": "بلغاري سبلت سكوات",
+    "en": "Bulgarian Split Squat",
+    "ckb": null
+   }
+  },
+  {
+   "key": "leg_extension",
+   "name": {
+    "ar": "ليغ اكستنشن",
+    "en": "Leg Extension",
+    "ckb": null
+   }
+  },
+  {
+   "key": "seated_leg_curl",
+   "name": {
+    "ar": "ليغ كيرل جالس",
+    "en": "Seated Leg Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "seated_calf_raise",
+   "name": {
+    "ar": "سمانة جالس",
+    "en": "Seated Calf Raise",
+    "ckb": null
+   }
+  },
+  {
+   "key": "hanging_leg_raise",
+   "name": {
+    "ar": "رفع رجلين معلق",
+    "en": "Hanging Leg Raise",
+    "ckb": null
+   }
+  },
+  {
+   "key": "db_shoulder_press",
+   "name": {
+    "ar": "ضغط أكتاف دمبل",
+    "en": "DB Shoulder Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "dips",
+   "name": {
+    "ar": "ديبس",
+    "en": "Dips",
+    "ckb": null
+   }
+  },
+  {
+   "key": "deadlift",
+   "name": {
+    "ar": "ديدلفت تقليدي",
+    "en": "Deadlift",
+    "ckb": null
+   }
+  },
+  {
+   "key": "weighted_pull_up",
+   "name": {
+    "ar": "عقلة بوزن إضافي",
+    "en": "Weighted Pull-up",
+    "ckb": null
+   }
+  },
+  {
+   "key": "incline_bench_press",
+   "name": {
+    "ar": "ضغط مائل بالبار",
+    "en": "Incline Bench Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "machine_chest_press",
+   "name": {
+    "ar": "ضغط صدر جهاز",
+    "en": "Machine Chest Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "machine_shoulder_press",
+   "name": {
+    "ar": "ضغط أكتاف جهاز",
+    "en": "Machine Shoulder Press",
+    "ckb": null
+   }
+  },
+  {
+   "key": "cable_lateral_raise",
+   "name": {
+    "ar": "رفرفة جانبية كيبل",
+    "en": "Cable Lateral Raise",
+    "ckb": null
+   }
+  },
+  {
+   "key": "overhead_triceps_ext",
+   "name": {
+    "ar": "تراي فوق الرأس",
+    "en": "Overhead Triceps Ext.",
+    "ckb": null
+   }
+  },
+  {
+   "key": "close_grip_pulldown",
+   "name": {
+    "ar": "سحب أمامي قبضة ضيقة",
+    "en": "Close-grip Pulldown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "straight_arm_pulldown",
+   "name": {
+    "ar": "بول أوفر كيبل",
+    "en": "Straight-arm Pulldown",
+    "ckb": null
+   }
+  },
+  {
+   "key": "rear_delt_fly",
+   "name": {
+    "ar": "رفرفة خلفية",
+    "en": "Rear Delt Fly",
+    "ckb": null
+   }
+  },
+  {
+   "key": "incline_db_curl",
+   "name": {
+    "ar": "باي مائل بالدمبل",
+    "en": "Incline DB Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "cable_curl",
+   "name": {
+    "ar": "باي كيبل",
+    "en": "Cable Curl",
+    "ckb": null
+   }
+  },
+  {
+   "key": "hack_squat",
+   "name": {
+    "ar": "هاك سكوات",
+    "en": "Hack Squat",
+    "ckb": null
+   }
+  }
+ ],
+ "programs": [
+  {
+   "code": "C1",
+   "title_ar": "كورس التأسيس — مبتدئ",
+   "subtitle": "Full Body · 3 أيام بالأسبوع · 8 أسابيع",
+   "audience_ar": "لمن بدأ الجيم حديثاً أو رجع بعد انقطاع أكثر من 6 أشهر.",
+   "split_ar": "سبت: A · اثنين: B · أربعاء: A — والأسبوع الذي بعده: B · A · B",
+   "intensity_ar": "الأسبوع 1–2: اترك 3–4 تكرارات بالخزان (RIR 3–4) وركّز على الأداء. من الأسبوع 3: RIR 2. الأسبوع 8 خفيف (نصف السيتات).",
+   "days": [
+    {
+     "name_ar": "اليوم A",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "back_squat",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": "أو سكوات كوب بالدمبل إذا الأداء غير ثابت"
+      },
+      {
+       "order": 2,
+       "exercise": "bench_press",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "lat_pulldown",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": "قبضة عريضة، الصدر للأعلى"
+      },
+      {
+       "order": 4,
+       "exercise": "seated_db_press",
+       "sets": 2,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "leg_curl",
+       "sets": 2,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "plank",
+       "sets": 3,
+       "reps": "30–45 ثانية",
+       "restSec": 45,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "اليوم B",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "db_romanian_deadlift",
+       "sets": 3,
+       "reps": "10",
+       "restSec": 120,
+       "note_ar": "ظهر مستقيم، الحركة من الورك"
+      },
+      {
+       "order": 2,
+       "exercise": "incline_db_press",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "seated_cable_row",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "leg_press",
+       "sets": 3,
+       "reps": "12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "lateral_raise",
+       "sets": 2,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "db_curl",
+       "sets": 2,
+       "reps": "12",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 7,
+       "exercise": "triceps_pushdown",
+       "sets": 2,
+       "reps": "12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "C2",
+   "title_ar": "كورس البناء — متوسط",
+   "subtitle": "Upper / Lower · 4 أيام بالأسبوع · 10 أسابيع",
+   "audience_ar": "لمن تمرن بانتظام 6–18 شهر ويعرف أداء التمارين الأساسية.",
+   "split_ar": "سبت: علوي 1 · أحد: سفلي 1 · ثلاثاء: علوي 2 · أربعاء: سفلي 2",
+   "intensity_ar": "التمارين الأساسية RIR 1–2، العزل RIR 0–1. الأسبوع 5 و10 تخفيف (Deload): نصف السيتات بنفس الأوزان.",
+   "days": [
+    {
+     "name_ar": "علوي 1 — قوة",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "bench_press",
+       "sets": 4,
+       "reps": "5–6",
+       "restSec": 180,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "barbell_row",
+       "sets": 4,
+       "reps": "6–8",
+       "restSec": 150,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "overhead_press",
+       "sets": 3,
+       "reps": "6–8",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "pull_up_pulldown",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "barbell_curl",
+       "sets": 2,
+       "reps": "8–10",
+       "restSec": 75,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "skull_crusher",
+       "sets": 2,
+       "reps": "8–10",
+       "restSec": 75,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "سفلي 1 — قوة",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "back_squat",
+       "sets": 4,
+       "reps": "5–6",
+       "restSec": 180,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "romanian_deadlift",
+       "sets": 3,
+       "reps": "8",
+       "restSec": 150,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "leg_press",
+       "sets": 3,
+       "reps": "10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "leg_curl",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "standing_calf_raise",
+       "sets": 4,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": "توقف ثانية بالأسفل"
+      },
+      {
+       "order": 6,
+       "exercise": "cable_crunch",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "علوي 2 — حجم",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "incline_db_press",
+       "sets": 4,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "lat_pulldown",
+       "sets": 4,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "one_arm_db_row",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "cable_fly",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "lateral_raise",
+       "sets": 4,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "face_pull",
+       "sets": 3,
+       "reps": "15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 7,
+       "exercise": "hammer_curl",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": "سوبر سيت مع التمرين التالي"
+      },
+      {
+       "order": 8,
+       "exercise": "rope_pushdown",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "سفلي 2 — حجم",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "hip_thrust",
+       "sets": 4,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "bulgarian_split_squat",
+       "sets": 3,
+       "reps": "8–10 لكل رجل",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "leg_extension",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "seated_leg_curl",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "seated_calf_raise",
+       "sets": 4,
+       "reps": "15",
+       "restSec": 45,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "hanging_leg_raise",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "C3",
+   "title_ar": "كورس الاحتراف — متقدم",
+   "subtitle": "Push / Pull / Legs × 2 · 6 أيام بالأسبوع · 12 أسبوع",
+   "audience_ar": "لمن تمرن أكثر من سنتين، نومه وأكله منتظمين، ويقدر يتعافى من 6 أيام.",
+   "split_ar": "سبت: دفع A · أحد: سحب A · اثنين: أرجل A · ثلاثاء: دفع B · أربعاء: سحب B · خميس: أرجل B · جمعة: راحة",
+   "intensity_ar": "يوم A ثقيل (RIR 1–2)، يوم B حجم (RIR 0–1 بالعزل، Drop set بآخر سيت فقط). تخفيف بالأسبوع 5 و10.",
+   "days": [
+    {
+     "name_ar": "دفع A — ثقيل",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "bench_press",
+       "sets": 4,
+       "reps": "5–7",
+       "restSec": 180,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "incline_db_press",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "db_shoulder_press",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "lateral_raise",
+       "sets": 4,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": "Drop set بآخر سيت"
+      },
+      {
+       "order": 5,
+       "exercise": "dips",
+       "sets": 3,
+       "reps": "8–12",
+       "restSec": 90,
+       "note_ar": "أضف وزن إذا تجاوزت 12"
+      },
+      {
+       "order": 6,
+       "exercise": "rope_pushdown",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "سحب A — ثقيل",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "deadlift",
+       "sets": 3,
+       "reps": "4–6",
+       "restSec": 180,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "weighted_pull_up",
+       "sets": 4,
+       "reps": "6–8",
+       "restSec": 150,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "barbell_row",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "face_pull",
+       "sets": 3,
+       "reps": "15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "barbell_curl",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 75,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "hammer_curl",
+       "sets": 2,
+       "reps": "12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "أرجل A — ثقيل",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "back_squat",
+       "sets": 4,
+       "reps": "5–7",
+       "restSec": 180,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "romanian_deadlift",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 150,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "leg_press",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "leg_curl",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 75,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "standing_calf_raise",
+       "sets": 4,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "دفع B — حجم",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "incline_bench_press",
+       "sets": 4,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "machine_chest_press",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "cable_fly",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "machine_shoulder_press",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "cable_lateral_raise",
+       "sets": 3,
+       "reps": "15",
+       "restSec": 45,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "overhead_triceps_ext",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    },
+    {
+     "name_ar": "سحب B — حجم",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "close_grip_pulldown",
+       "sets": 4,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "one_arm_db_row",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "straight_arm_pulldown",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "rear_delt_fly",
+       "sets": 3,
+       "reps": "15",
+       "restSec": 45,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "incline_db_curl",
+       "sets": 3,
+       "reps": "10–12",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "cable_curl",
+       "sets": 2,
+       "reps": "15",
+       "restSec": 45,
+       "note_ar": "Drop set بآخر سيت"
+      }
+     ]
+    },
+    {
+     "name_ar": "أرجل B — حجم",
+     "items": [
+      {
+       "order": 1,
+       "exercise": "hack_squat",
+       "sets": 4,
+       "reps": "8–10",
+       "restSec": 120,
+       "note_ar": null
+      },
+      {
+       "order": 2,
+       "exercise": "bulgarian_split_squat",
+       "sets": 3,
+       "reps": "10 لكل رجل",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 3,
+       "exercise": "hip_thrust",
+       "sets": 3,
+       "reps": "8–10",
+       "restSec": 90,
+       "note_ar": null
+      },
+      {
+       "order": 4,
+       "exercise": "leg_extension",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 5,
+       "exercise": "seated_leg_curl",
+       "sets": 3,
+       "reps": "12–15",
+       "restSec": 60,
+       "note_ar": null
+      },
+      {
+       "order": 6,
+       "exercise": "seated_calf_raise",
+       "sets": 4,
+       "reps": "15",
+       "restSec": 45,
+       "note_ar": null
+      },
+      {
+       "order": 7,
+       "exercise": "hanging_leg_raise",
+       "sets": 3,
+       "reps": "12",
+       "restSec": 60,
+       "note_ar": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "foods": [
+  {
+   "key": "egg",
+   "name": {
+    "ar": "بيض كامل",
+    "en": "Whole egg",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 144.0,
+    "protein_g": 12.6,
+    "carbs_g": 0.8,
+    "fat_g": 9.6
+   },
+   "defaultPortion": {
+    "label_ar": "حبة (50غ)",
+    "grams": 50
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "samoon",
+   "name": {
+    "ar": "صمون عراقي",
+    "en": "Iraqi samoon bread",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 262.5,
+    "protein_g": 8.8,
+    "carbs_g": 52.5,
+    "fat_g": 1.5
+   },
+   "defaultPortion": {
+    "label_ar": "قطعة (≈80غ)",
+    "grams": 80
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "rice",
+   "name": {
+    "ar": "رز أبيض مطبوخ",
+    "en": "White rice, cooked",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 130.0,
+    "protein_g": 2.7,
+    "carbs_g": 28.0,
+    "fat_g": 0.3
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "chicken",
+   "name": {
+    "ar": "صدر دجاج مشوي",
+    "en": "Chicken breast, grilled",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 165.0,
+    "protein_g": 31.0,
+    "carbs_g": 0.0,
+    "fat_g": 3.6
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "carp",
+   "name": {
+    "ar": "سمك مسكوف (كارب)",
+    "en": "Masgouf (grilled carp)",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 162.0,
+    "protein_g": 23.0,
+    "carbs_g": 0.0,
+    "fat_g": 7.1
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "lamb",
+   "name": {
+    "ar": "لحم غنم مطبوخ قليل الدهن",
+    "en": "Lamb, lean, cooked",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 250.0,
+    "protein_g": 25.0,
+    "carbs_g": 0.0,
+    "fat_g": 16.0
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "beef",
+   "name": {
+    "ar": "لحم بقر مفروم 90% مطبوخ",
+    "en": "Ground beef 90% lean, cooked",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 215.0,
+    "protein_g": 26.0,
+    "carbs_g": 0.0,
+    "fat_g": 12.0
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "laban",
+   "name": {
+    "ar": "لبن (زبادي) كامل الدسم",
+    "en": "Laban / yogurt, whole",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 61.0,
+    "protein_g": 3.5,
+    "carbs_g": 4.7,
+    "fat_g": 3.3
+   },
+   "defaultPortion": {
+    "label_ar": "200غ",
+    "grams": 200
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "milk_s",
+   "name": {
+    "ar": "حليب خالي الدسم",
+    "en": "Skim milk",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 34.0,
+    "protein_g": 3.4,
+    "carbs_g": 4.8,
+    "fat_g": 0.1
+   },
+   "defaultPortion": {
+    "label_ar": "250مل",
+    "grams": 250
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "milk",
+   "name": {
+    "ar": "حليب كامل الدسم",
+    "en": "Whole milk",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 60.0,
+    "protein_g": 3.2,
+    "carbs_g": 4.8,
+    "fat_g": 3.2
+   },
+   "defaultPortion": {
+    "label_ar": "250مل",
+    "grams": 250
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "dates",
+   "name": {
+    "ar": "تمر",
+    "en": "Dates",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 279.2,
+    "protein_g": 2.5,
+    "carbs_g": 75.0,
+    "fat_g": 0.4
+   },
+   "defaultPortion": {
+    "label_ar": "3 حبات (≈24غ)",
+    "grams": 24
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "banana",
+   "name": {
+    "ar": "موز متوسط",
+    "en": "Banana, medium",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 89.0,
+    "protein_g": 1.1,
+    "carbs_g": 22.9,
+    "fat_g": 0.3
+   },
+   "defaultPortion": {
+    "label_ar": "حبة",
+    "grams": 118
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "oats",
+   "name": {
+    "ar": "شوفان",
+    "en": "Rolled oats",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 375.0,
+    "protein_g": 13.2,
+    "carbs_g": 67.5,
+    "fat_g": 6.8
+   },
+   "defaultPortion": {
+    "label_ar": "40غ",
+    "grams": 40
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "bagilla",
+   "name": {
+    "ar": "باجلة مطبوخة",
+    "en": "Bagilla (fava beans), cooked",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 110.0,
+    "protein_g": 7.6,
+    "carbs_g": 19.7,
+    "fat_g": 0.4
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "lentil",
+   "name": {
+    "ar": "شوربة عدس",
+    "en": "Lentil soup",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 72.0,
+    "protein_g": 4.0,
+    "carbs_g": 11.2,
+    "fat_g": 1.2
+   },
+   "defaultPortion": {
+    "label_ar": "كوب 250مل",
+    "grams": 250
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "potato",
+   "name": {
+    "ar": "بطاطا مسلوقة",
+    "en": "Potato, boiled",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 87.0,
+    "protein_g": 1.9,
+    "carbs_g": 20.0,
+    "fat_g": 0.1
+   },
+   "defaultPortion": {
+    "label_ar": "100غ",
+    "grams": 100
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "cheese",
+   "name": {
+    "ar": "جبن أبيض",
+    "en": "White cheese",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 266.7,
+    "protein_g": 16.7,
+    "carbs_g": 3.3,
+    "fat_g": 20.0
+   },
+   "defaultPortion": {
+    "label_ar": "30غ",
+    "grams": 30
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "oil",
+   "name": {
+    "ar": "زيت زيتون",
+    "en": "Olive oil",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 888.9,
+    "protein_g": 0.0,
+    "carbs_g": 0.0,
+    "fat_g": 103.7
+   },
+   "defaultPortion": {
+    "label_ar": "ملعقة كبيرة",
+    "grams": 13.5
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "salad",
+   "name": {
+    "ar": "سلطة خضراء بدون زيت",
+    "en": "Green salad, no oil",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 16.7,
+    "protein_g": 0.7,
+    "carbs_g": 3.3,
+    "fat_g": 0.1
+   },
+   "defaultPortion": {
+    "label_ar": "صحن",
+    "grams": 150
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "veg",
+   "name": {
+    "ar": "خضار مشوية",
+    "en": "Grilled vegetables",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 35.0,
+    "protein_g": 1.5,
+    "carbs_g": 7.0,
+    "fat_g": 0.2
+   },
+   "defaultPortion": {
+    "label_ar": "200غ",
+    "grams": 200
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "tahini",
+   "name": {
+    "ar": "طحينة",
+    "en": "Tahini",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 593.3,
+    "protein_g": 17.3,
+    "carbs_g": 21.3,
+    "fat_g": 53.3
+   },
+   "defaultPortion": {
+    "label_ar": "ملعقة كبيرة",
+    "grams": 15
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "walnut",
+   "name": {
+    "ar": "جوز",
+    "en": "Walnuts",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 655.0,
+    "protein_g": 15.0,
+    "carbs_g": 13.5,
+    "fat_g": 65.0
+   },
+   "defaultPortion": {
+    "label_ar": "20غ",
+    "grams": 20
+   },
+   "approximate": false,
+   "verifiedBy": null
+  },
+  {
+   "key": "bamia",
+   "name": {
+    "ar": "مرق بامية باللحم (بدون رز)",
+    "en": "Bamia (okra) stew with meat, no rice",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 84.0,
+    "protein_g": 5.6,
+    "carbs_g": 5.6,
+    "fat_g": 4.4
+   },
+   "defaultPortion": {
+    "label_ar": "صحن 250غ",
+    "grams": 250
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "dolma",
+   "name": {
+    "ar": "دولمة مشكلة",
+    "en": "Dolma, mixed",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 160.0,
+    "protein_g": 4.8,
+    "carbs_g": 20.0,
+    "fat_g": 6.8
+   },
+   "defaultPortion": {
+    "label_ar": "250غ",
+    "grams": 250
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "tashreeb",
+   "name": {
+    "ar": "تشريب دجاج مع خبز",
+    "en": "Chicken tashreeb with bread",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 137.8,
+    "protein_g": 8.4,
+    "carbs_g": 13.3,
+    "fat_g": 5.3
+   },
+   "defaultPortion": {
+    "label_ar": "صحن متوسط",
+    "grams": 450
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "kebab",
+   "name": {
+    "ar": "كباب لحم مشوي",
+    "en": "Lamb kebab, grilled",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 260.0,
+    "protein_g": 18.0,
+    "carbs_g": 1.3,
+    "fat_g": 20.0
+   },
+   "defaultPortion": {
+    "label_ar": "سيخين (≈150غ)",
+    "grams": 150
+   },
+   "approximate": true,
+   "verifiedBy": null
+  },
+  {
+   "key": "whey",
+   "name": {
+    "ar": "بروتين واي (اختياري)",
+    "en": "Whey protein (optional)",
+    "ckb": null
+   },
+   "per100g": {
+    "kcal": 400.0,
+    "protein_g": 80.0,
+    "carbs_g": 10.0,
+    "fat_g": 5.0
+   },
+   "defaultPortion": {
+    "label_ar": "سكوب 30غ",
+    "grams": 30
+   },
+   "approximate": false,
+   "verifiedBy": null
+  }
+ ]
+}

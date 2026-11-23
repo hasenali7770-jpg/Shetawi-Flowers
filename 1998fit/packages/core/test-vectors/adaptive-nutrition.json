@@ -1,0 +1,508 @@
+{
+  "spec": "Section 11.2. rate = (avgThis - avgPrev)/avgPrev*100. 'previousSignal' is the signal produced by the previous weekly check (SLOW, FAST, OFF_HIGH, OFF_LOW or NONE). Dates are ISO yyyy-mm-dd.",
+  "cases": [
+    {
+      "name": "a fat loss, second consecutive slow check -> -150",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "82",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.1",
+          "81.9",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "81.9",
+          "81.8",
+          "82.0",
+          "81.9"
+        ],
+        "nutritionDaysLogged": 6,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "-0.122",
+        "signal": "SLOW",
+        "deltaKcal": -150,
+        "goal": {
+          "kcal": 2220,
+          "proteinG": 164,
+          "carbsG": 243,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "b same numbers, first slow check -> no change",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "82",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.1",
+          "81.9",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "81.9",
+          "81.8",
+          "82.0",
+          "81.9"
+        ],
+        "nutritionDaysLogged": 6,
+        "previousSignal": "NONE",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "NO_CHANGE",
+        "rate": "-0.122",
+        "signal": "SLOW",
+        "deltaKcal": 0,
+        "goal": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "c muscle gain too fast (+0.857%) -> -150",
+      "input": {
+        "goal": "MUSCLE_GAIN",
+        "sex": "MALE",
+        "weightKg": "70.6",
+        "current": {
+          "kcal": 3160,
+          "proteinG": 126,
+          "carbsG": 538,
+          "fatG": 56
+        },
+        "weighInsPrev": [
+          "70.0",
+          "70.0",
+          "70.0",
+          "70.0"
+        ],
+        "weighInsThis": [
+          "70.6",
+          "70.6",
+          "70.6",
+          "70.6"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "NONE",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "0.857",
+        "signal": "FAST",
+        "deltaKcal": -150,
+        "goal": {
+          "kcal": 3010,
+          "proteinG": 126,
+          "carbsG": 501,
+          "fatG": 56
+        }
+      }
+    },
+    {
+      "name": "d only 3 weigh-ins this week -> no change",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "82",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.1",
+          "81.9",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "81.9",
+          "81.8",
+          "82.0"
+        ],
+        "nutritionDaysLogged": 6,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "INSUFFICIENT_DATA",
+        "rate": null,
+        "signal": "NONE",
+        "deltaKcal": 0,
+        "goal": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "e nutrition logged only 4 of 7 days -> insufficient data",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "82",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.1",
+          "81.9",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "81.9",
+          "81.8",
+          "82.0",
+          "81.9"
+        ],
+        "nutritionDaysLogged": 4,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "INSUFFICIENT_DATA",
+        "rate": null,
+        "signal": "NONE",
+        "deltaKcal": 0,
+        "goal": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "f last change 10 days ago -> blocked by 14-day rule",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "82",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.1",
+          "81.9",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "81.9",
+          "81.8",
+          "82.0",
+          "81.9"
+        ],
+        "nutritionDaysLogged": 6,
+        "previousSignal": "SLOW",
+        "lastChangeDate": "2025-12-31",
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "NO_CHANGE",
+        "rate": "-0.122",
+        "signal": "SLOW",
+        "deltaKcal": 0,
+        "goal": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "g fat loss too fast (-1.5%) -> +150 immediately",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "80.77",
+        "current": {
+          "kcal": 2370,
+          "proteinG": 164,
+          "carbsG": 280,
+          "fatG": 66
+        },
+        "weighInsPrev": [
+          "82.0",
+          "82.0",
+          "82.0",
+          "82.0"
+        ],
+        "weighInsThis": [
+          "80.77",
+          "80.77",
+          "80.77",
+          "80.77"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "NONE",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "-1.500",
+        "signal": "FAST",
+        "deltaKcal": 150,
+        "goal": {
+          "kcal": 2520,
+          "proteinG": 164,
+          "carbsG": 318,
+          "fatG": 66
+        }
+      }
+    },
+    {
+      "name": "h female fat loss near floor -> clamped to 1200",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "FEMALE",
+        "weightKg": "60",
+        "current": {
+          "kcal": 1300,
+          "proteinG": 120,
+          "carbsG": 97,
+          "fatG": 48
+        },
+        "weighInsPrev": [
+          "60.0",
+          "60.0",
+          "60.0",
+          "60.0"
+        ],
+        "weighInsThis": [
+          "60.0",
+          "60.0",
+          "60.0",
+          "60.0"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "0.000",
+        "signal": "SLOW",
+        "deltaKcal": -100,
+        "goal": {
+          "kcal": 1200,
+          "proteinG": 120,
+          "carbsG": 72,
+          "fatG": 48
+        }
+      }
+    },
+    {
+      "name": "i maintain drifting up twice (+0.6%) -> -100",
+      "input": {
+        "goal": "MAINTAIN",
+        "sex": "MALE",
+        "weightKg": "80.48",
+        "current": {
+          "kcal": 2600,
+          "proteinG": 144,
+          "carbsG": 362,
+          "fatG": 64
+        },
+        "weighInsPrev": [
+          "80.0",
+          "80.0",
+          "80.0",
+          "80.0"
+        ],
+        "weighInsThis": [
+          "80.48",
+          "80.48",
+          "80.48",
+          "80.48"
+        ],
+        "nutritionDaysLogged": 5,
+        "previousSignal": "OFF_HIGH",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "0.600",
+        "signal": "OFF_HIGH",
+        "deltaKcal": -100,
+        "goal": {
+          "kcal": 2500,
+          "proteinG": 144,
+          "carbsG": 337,
+          "fatG": 64
+        }
+      }
+    },
+    {
+      "name": "j carbs exhausted -> carbs 0, fat absorbs the cut (min 0.6 g/kg)",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "100",
+        "current": {
+          "kcal": 1800,
+          "proteinG": 200,
+          "carbsG": 3,
+          "fatG": 110
+        },
+        "weighInsPrev": [
+          "100",
+          "100",
+          "100",
+          "100"
+        ],
+        "weighInsThis": [
+          "100",
+          "100",
+          "100",
+          "100"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "0.000",
+        "signal": "SLOW",
+        "deltaKcal": -150,
+        "goal": {
+          "kcal": 1650,
+          "proteinG": 200,
+          "carbsG": 0,
+          "fatG": 94
+        }
+      }
+    },
+    {
+      "name": "k carbs exhausted and fat would drop below 0.6 g/kg -> fat held at minimum",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "MALE",
+        "weightKg": "125",
+        "current": {
+          "kcal": 1650,
+          "proteinG": 250,
+          "carbsG": 0,
+          "fatG": 75
+        },
+        "weighInsPrev": [
+          "125",
+          "125",
+          "125",
+          "125"
+        ],
+        "weighInsThis": [
+          "125",
+          "125",
+          "125",
+          "125"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "CHANGE",
+        "rate": "0.000",
+        "signal": "SLOW",
+        "deltaKcal": -150,
+        "goal": {
+          "kcal": 1500,
+          "proteinG": 250,
+          "carbsG": 0,
+          "fatG": 75
+        }
+      }
+    },
+    {
+      "name": "l specialist-set goal already below floor is never cut further",
+      "input": {
+        "goal": "FAT_LOSS",
+        "sex": "FEMALE",
+        "weightKg": "55",
+        "current": {
+          "kcal": 1100,
+          "proteinG": 110,
+          "carbsG": 82,
+          "fatG": 44
+        },
+        "weighInsPrev": [
+          "55",
+          "55",
+          "55",
+          "55"
+        ],
+        "weighInsThis": [
+          "55",
+          "55",
+          "55",
+          "55"
+        ],
+        "nutritionDaysLogged": 7,
+        "previousSignal": "SLOW",
+        "lastChangeDate": null,
+        "today": "2026-01-10"
+      },
+      "expected": {
+        "status": "NO_CHANGE",
+        "rate": "0.000",
+        "signal": "SLOW",
+        "deltaKcal": 0,
+        "goal": {
+          "kcal": 1100,
+          "proteinG": 110,
+          "carbsG": 82,
+          "fatG": 44
+        }
+      }
+    }
+  ]
+}
